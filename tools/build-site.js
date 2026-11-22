@@ -33,6 +33,7 @@ const ICBC_MENU = [
 ];
 
 const EQUITY_MENU = [
+  ['pason-cmg', 'Pason’s Acquisition of CMG'],
   ['megawatts-on-paper', 'Megawatts on Paper'],
   ['sde', 'Spartan Delta Research Report (HFC)'],
   ['altagas', 'AltaGas Research Report (CFA)'],
@@ -70,6 +71,7 @@ const HOME_GROUPS = [
     subtitle: 'Academic research and competitive casework.',
     grid: 'grid-featured',
     items: [
+      ['pason-cmg', 'Before the Drill Bit: Pason’s Acquisition of CMG', 'feature'],
       ['megawatts-on-paper', 'Megawatts on Paper', 'feature'],
       ['sde', 'Spartan Delta Research Report (HFC)', 'feature'],
       ['altagas', 'AltaGas Research Report (CFA)', 'feature'],
@@ -308,14 +310,7 @@ function footer() {
 }
 
 function shell({ title, description, prefix, currentSlug, body, bodyAttrs = '' }) {
-  const googleTag = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZYVR9G2FD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8ZYVR9G2FD');
-</script>`;
+  const googleTag = `<script async data-id="101511922" src="//static.getclicky.com/js"></script>`;
   const themeBoot = `<script>
     try {
       const savedTheme = localStorage.getItem('portfolio-theme');
@@ -528,6 +523,18 @@ const PROFILE_STATS = [
 
 const FEATURED_REPORTS = [
   {
+    slug: 'pason-cmg',
+    title: 'Pason’s Acquisition of CMG',
+    eyebrow: 'M&A Case Pitch',
+    description: 'A buy-side pitch to Pason’s board to acquire reservoir simulation company CMG at C$4.84 a share, paid 55% in cash and 45% in stock.',
+    featuredImage: 'assets/featured/pason-cmg-drilling-rig-sunset.jpg',
+    featuredAlt: 'Land drilling rig silhouetted against the sun at dusk',
+    imageMark: 'Pason + CMG',
+    accent: '#b4541a',
+    tint: 'rgba(180, 84, 26, 0.18)',
+    soft: '#fbe2c8',
+  },
+  {
     slug: 'hydroone',
     title: 'Hydro One - Cost of Capital',
     eyebrow: 'I.C.B.C Finance',
@@ -602,6 +609,35 @@ const REPORT_PARAGRAPH_OVERRIDES = {
 };
 
 const CUSTOM_REPORTS = {
+  'pason-cmg': {
+    title: 'Before the Drill Bit: Pason’s Acquisition of CMG',
+    description: 'A buy-side M&A case pitch recommending that Pason Systems acquire reservoir simulation company CMG at C$4.84 a share, paid 55% in cash and 45% in stock.',
+    consumeInventoryImage: false,
+    cardImage: 'assets/pason-cmg/pason-cmg-slide-01.webp',
+    cardAlt: 'Cover slide of Before the Drill Bit, a pitch for Pason Systems to acquire Computer Modelling Group',
+    meta: [
+      { tag: 'h2', text: 'IJS Capital Advisory' },
+      { tag: 'p', text: 'Nov 2026' },
+      { tag: 'p', text: 'M&A Case Pitch to Pason’s Board' },
+    ],
+    paragraphs: [
+      'We recommended that Pason Systems buy Computer Modelling Group (CMG), opening at C$4.84 a share and walking away above C$5.33. Pason sells the rig data that operators use to drill a well, and CMG sells the reservoir simulation software they use to plan it. The two serve the same customers at different stages of the same well, so they do not compete, and no independent vendor offers both. Pason also cannot wait for the rig count to come back on its own. US rigs fell 69.9% from 2014 to 2025 while crude output rose 55.6%, and reservoir simulation software is forecast to grow about twice as fast as the wider digital oilfield.',
+      'The timing came from CMG’s share price, which has fallen much further than its earnings. CMG closed at C$3.78 on September 2, 2026, below its C$3.83 close from the March 2020 crash, on the same C$36.1M of EBITDA. Its adjusted EBITDA margin fell eleven points as the board backed four cash acquisitions, and the bonus plan still pays the chief executive mostly for buying more. We forecast the margin recovering to 39.6% by Year 5 under Pason, against 35% for CMG alone, helped by C$7.0M a year of overhead savings that leave R&D and sales untouched.',
+      'We built the offer to hold up if our forecast is wrong. At C$4.84 the deal still breaks even with the margin two points below forecast and savings of only C$5.0M, and above C$5.33 it leaves nothing for Pason’s shareholders. Paying 55% in cash and 45% in Pason shares is the only mix we tested that passes every test, including a repeat of 2020 against the 2.50x covenant at both prices. Net debt opens at 0.85x EBITDA, Pason is back to net cash by Year 5, and we estimate each Pason share is worth C$1.63 more with the deal by then. The main risk is the seller, not the price. EdgePoint owns 32.7% of CMG and one of its partners chairs the board, so the first call goes to the chair.',
+      'Ivan Imshenetskyy, Jozsef Babits and Shayan Khaledtaj prepared the deck as IJS Capital Advisory. It is a case pitch written as advice to the Pason Systems board of directors, priced on market data from September 2, 2026.',
+    ],
+    images: Array.from({ length: 37 }, (_, index) => ({
+      src: `assets/pason-cmg/pason-cmg-slide-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: index === 0
+        ? 'Cover slide of Before the Drill Bit: Pason’s Acquisition of CMG by IJS Capital Advisory'
+        : `Before the Drill Bit pitch deck slide ${index + 1}`,
+    })),
+    download: {
+      localPath: 'assets/docs/pason-cmg-acquisition-pitch-deck.pdf',
+      label: 'Download PDF',
+      output: 'PDF deck',
+    },
+  },
   'megawatts-on-paper': {
     title: 'Megawatts on Paper',
     description: 'An underwriting framework that converts Alberta\'s 20.5 GW data-centre queue into a probability-weighted estimate of bankable electricity demand.',

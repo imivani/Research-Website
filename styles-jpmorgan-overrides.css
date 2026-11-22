@@ -690,6 +690,11 @@ html[data-theme="dark"] .theme-toggle-dot {
   color: #3f403d;
 }
 
+/* Pason + CMG feature photo: keep the sun and the rig floor in frame on the wide crop */
+.featured-carousel-media img[src*="pason-cmg-drilling-rig-sunset"] {
+  object-position: 50% 88%;
+}
+
 .featured-image-mark {
   background: rgba(255, 255, 255, 0.88);
   color: var(--featured-accent, var(--jpm-brown));
@@ -1565,6 +1570,7 @@ body[data-report-slug="megawatts-on-paper"] { --report-accent: #a84f1b; }
 body[data-report-slug="newearth"] { --report-accent: #3e6e3a; }
 body[data-report-slug="nfi-group"] { --report-accent: #5a2c8c; }
 body[data-report-slug="parks-capital"] { --report-accent: #1f4e4a; }
+body[data-report-slug="pason-cmg"] { --report-accent: #1a4f8f; }
 body[data-report-slug="ptarmigan"] { --report-accent: #6e7a4f; }
 body[data-report-slug="quintessentially-canadian"] { --report-accent: #c0392b; }
 body[data-report-slug="rogers"] { --report-accent: #c8102e; }
