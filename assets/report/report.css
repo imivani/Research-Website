@@ -222,9 +222,7 @@ main>.block:first-child{margin-top:0}
 .hero .by{margin-top:12px;font:400 20px/1.5 var(--serif);color:var(--ink-2)}
 .hero .by .tnum{color:var(--muted)}
 
-/* the title sits in the same charcoal as the reel, so the top of the page reads as one dark stage */
-.hero+.deck{margin-top:0;padding-top:0}
-.hero+.deck>.deck-h{padding-top:56px;background:linear-gradient(var(--line-2),var(--line-2)) var(--inset) 0/calc(100% - 2*var(--inset)) 1px no-repeat}
+/* the title is charcoal like the reel, kept apart from it by the usual gap between blocks */
 .dark .btn:hover{color:#141210}
 
 /* 2. slide reel. slides keep their own shape, so one-pagers stand tall */
@@ -341,7 +339,6 @@ main>.block:first-child{margin-top:0}
   .about .lead{position:static}
   .about .body p{font-size:19px}
   .about .body .sf{font-size:23px}
-  .hero+.deck>.deck-h{padding-top:40px}
   .next-in{grid-template-columns:1fr;gap:36px;padding-top:56px;padding-bottom:60px}
   .next-go{margin-top:32px}
 }
