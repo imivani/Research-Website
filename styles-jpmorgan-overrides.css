@@ -2523,3 +2523,8 @@ body[data-report-slug="xeqt"] { --report-accent: #1f5fa3; }
 .slides .slide-card img:focus {
   box-shadow: none;
 }
+
+/* page-to-page crossfade, matching the landing page */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
