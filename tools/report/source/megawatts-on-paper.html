@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async data-id="101511922" src="//static.getclicky.com/js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An underwriting framework that converts Alberta's 20.5 GW data-centre queue into a probability-weighted estimate of bankable electricity demand.">
+  <title>Megawatts on Paper - Ivan I.</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      document.documentElement.dataset.theme = savedTheme || 'light';
+    } catch {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=20260428">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png?v=20260428">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16.png?v=20260428">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png?v=20260428">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest?v=20260428">
+  <meta name="theme-color" content="#8f5a39">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles-jpmorgan-overrides.css">
+  <script src="../script.js?v=1777682863692898000" defer></script>
+</head>
+<body class="jpm-theme" data-report-slug="megawatts-on-paper">
+
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Ivan I. home">II</a>
+      
+    <nav class="nav desktop-nav" aria-label="Primary navigation">
+      <a class="" href="../index.html">Home</a>
+      <a class="" href="../about/index.html">About Me</a>
+      
+    <details>
+      <summary class="">I.C.B.C Reports</summary>
+      <div class="nav-menu">
+        <a class="" href="../rogers/index.html">Rogers Comm.</a><a class="" href="../hydroone/index.html">Hydro One</a><a class="" href="../markle/index.html">Markle Waste Systems</a><a class="" href="../diamond/index.html">The Diamond Standard</a><a class="" href="../westmillscarpet/index.html">Westmills Carpet</a><a class="" href="../ameritrade/index.html">Ameritrade M&amp;A</a><a class="" href="../lakeshore-plumbing/index.html">Lakeshore Plumbing</a><a class="" href="../newearth/index.html">New Earth Mining</a><a class="" href="../windfarm/index.html">EnergyDirect Wind Farm</a><a class="" href="../ptarmigan/index.html">Ptarmigan Resources Inc.</a><a class="" href="../ashfield-industries-dungaven-acquisition/index.html">Ashfield Industries, Dungaven Acquisition</a><a class="" href="../nfi-group/index.html">NFI Group</a><a class="" href="../cataraqui-building-supplies/index.html">Cataraqui Building Supplies</a><a class="" href="../galaxyresources/index.html">Galaxy Resources</a><a class="" href="../parks-capital/index.html">Parks Capital - LBO</a><a class="" href="../weyerhaeuser-beyond-lumber/index.html">Weyerhaeuser, Beyond Lumber</a><a class="" href="../quintessentially-canadian/index.html">Quintessentially Canadian</a><a class="" href="../sketch/index.html">SKETCH - Financing the Future</a>
+      </div>
+    </details>
+      
+    <details>
+      <summary class="active">Equity Research &amp; Economic Reports</summary>
+      <div class="nav-menu">
+        <a class="" href="../pason-cmg/index.html">Pason’s Acquisition of CMG</a><a class="active" href="../megawatts-on-paper/index.html">Megawatts on Paper</a><a class="" href="../sde/index.html">Spartan Delta Research Report (HFC)</a><a class="" href="../altagas/index.html">AltaGas Research Report (CFA)</a><a class="" href="../hydro-one-corporate-finance/index.html">Hydro One Corporate Finance Report</a><a class="" href="../xeqt/index.html">XEQT Report - Anna</a><a class="" href="../sanctions/index.html">Sanctions &amp; Wedges - Russian Markets</a><a class="" href="../sdeonepager/index.html">Spartan Delta One Pager</a><a class="" href="../walmart/index.html">Valuing Walmart</a>
+      </div>
+    </details>
+      
+    <details>
+      <summary class="">Academic &amp; Case Reports</summary>
+      <div class="nav-menu">
+        <a class="" href="../dateflow/index.html">DateFlow</a><a class="" href="../btma-og-data-to-drive-commercial-decisions/index.html">O&amp;G Data to Drive Commercial Decisions</a><a class="" href="../griffiths-energy-international/index.html">Griffiths Energy International</a><a class="" href="../the-lehman-brothers-collapse/index.html">The Lehman Brothers Collapse</a><a class="" href="../techmajority/index.html">An Argument for Tech Majority Voting Rights</a>
+      </div>
+    </details>
+      <span class="socials">
+        <a class="linkedin-icon" href="https://www.linkedin.com/in/imivani/" aria-label="LinkedIn">in</a>
+        <a class="mail-icon" href="mailto:business@imivani.com" aria-label="Email">&#9993;</a>
+      </span>
+    </nav>
+      
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" data-theme-toggle>
+        <svg class="theme-toggle-icon" data-theme-icon="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"></path>
+        </svg>
+        <svg class="theme-toggle-icon" data-theme-icon="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </g>
+        </svg>
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-toggle-dot"></span>
+        </span>
+        <span class="theme-toggle-text">Dark</span>
+      </button>
+      
+    <a class="header-linkedin linkedin-icon" href="https://www.linkedin.com/in/imivani/" aria-label="LinkedIn">in</a>
+      
+      
+    <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open menu" data-mobile-menu-toggle>
+      <span class="hamburger-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    </header>
+    
+      <div class="mobile-panel nav" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-menu-panel>
+        <a class="" href="../index.html">Home</a>
+        <a class="" href="../about/index.html">About Me</a>
+        
+    <details>
+      <summary class="">I.C.B.C Reports</summary>
+      <div class="nav-menu">
+        <a class="" href="../rogers/index.html">Rogers Comm.</a><a class="" href="../hydroone/index.html">Hydro One</a><a class="" href="../markle/index.html">Markle Waste Systems</a><a class="" href="../diamond/index.html">The Diamond Standard</a><a class="" href="../westmillscarpet/index.html">Westmills Carpet</a><a class="" href="../ameritrade/index.html">Ameritrade M&amp;A</a><a class="" href="../lakeshore-plumbing/index.html">Lakeshore Plumbing</a><a class="" href="../newearth/index.html">New Earth Mining</a><a class="" href="../windfarm/index.html">EnergyDirect Wind Farm</a><a class="" href="../ptarmigan/index.html">Ptarmigan Resources Inc.</a><a class="" href="../ashfield-industries-dungaven-acquisition/index.html">Ashfield Industries, Dungaven Acquisition</a><a class="" href="../nfi-group/index.html">NFI Group</a><a class="" href="../cataraqui-building-supplies/index.html">Cataraqui Building Supplies</a><a class="" href="../galaxyresources/index.html">Galaxy Resources</a><a class="" href="../parks-capital/index.html">Parks Capital - LBO</a><a class="" href="../weyerhaeuser-beyond-lumber/index.html">Weyerhaeuser, Beyond Lumber</a><a class="" href="../quintessentially-canadian/index.html">Quintessentially Canadian</a><a class="" href="../sketch/index.html">SKETCH - Financing the Future</a>
+      </div>
+    </details>
+        
+    <details>
+      <summary class="active">Equity Research &amp; Economic Reports</summary>
+      <div class="nav-menu">
+        <a class="" href="../pason-cmg/index.html">Pason’s Acquisition of CMG</a><a class="active" href="../megawatts-on-paper/index.html">Megawatts on Paper</a><a class="" href="../sde/index.html">Spartan Delta Research Report (HFC)</a><a class="" href="../altagas/index.html">AltaGas Research Report (CFA)</a><a class="" href="../hydro-one-corporate-finance/index.html">Hydro One Corporate Finance Report</a><a class="" href="../xeqt/index.html">XEQT Report - Anna</a><a class="" href="../sanctions/index.html">Sanctions &amp; Wedges - Russian Markets</a><a class="" href="../sdeonepager/index.html">Spartan Delta One Pager</a><a class="" href="../walmart/index.html">Valuing Walmart</a>
+      </div>
+    </details>
+        
+    <details>
+      <summary class="">Academic &amp; Case Reports</summary>
+      <div class="nav-menu">
+        <a class="" href="../dateflow/index.html">DateFlow</a><a class="" href="../btma-og-data-to-drive-commercial-decisions/index.html">O&amp;G Data to Drive Commercial Decisions</a><a class="" href="../griffiths-energy-international/index.html">Griffiths Energy International</a><a class="" href="../the-lehman-brothers-collapse/index.html">The Lehman Brothers Collapse</a><a class="" href="../techmajority/index.html">An Argument for Tech Majority Voting Rights</a>
+      </div>
+    </details>
+        <span class="socials">
+          <a class="linkedin-icon" href="https://www.linkedin.com/in/imivani/" aria-label="LinkedIn">in</a>
+          <a class="mail-icon" href="mailto:business@imivani.com" aria-label="Email">&#9993;</a>
+        </span>
+      </div>
+
+    <main>
+      <section class="report-hero report-hero-modern">
+        <div class="wrap report-hero-grid report-detail-block">
+          <div class="report-title-panel">
+            <a class="report-back-link" href="../index.html">Back to home <span>&rarr;</span></a>
+            <h1>Megawatts on Paper</h1>
+          </div>
+          <aside class="report-context-panel">
+            <div class="report-meta"><div class=" ">Independent Research</div><div class="small italic">Aug 2026</div><div class="small ">Alberta Power and Data Centres</div></div>
+            <div class="button-row"><a class="button" href="../assets/docs/megawatts-on-paper-august-2026.pdf">Download PDF</a></div>
+          </aside>
+          
+    <div class="report-snapshot" aria-label="Report snapshot">
+      
+        <div class="report-snapshot-item">
+          <span>Context</span>
+          <strong>Independent Research</strong>
+        </div>
+        <div class="report-snapshot-item">
+          <span>Date</span>
+          <strong>Aug 2026</strong>
+        </div>
+        <div class="report-snapshot-item">
+          <span>Gallery</span>
+          <strong>24 visuals</strong>
+        </div>
+        <div class="report-snapshot-item">
+          <span>Output</span>
+          <strong>PDF report</strong>
+        </div>
+    </div>
+          
+    <aside class="report-insight">
+      <span>Key read</span>
+      <p>Alberta's data-centre queue has grown to 20,525 MW, roughly twice the province's 2025 average internal load, but the queue is a record of requested interconnection capacity rather than a forecast of operating demand.</p>
+    </aside>
+          <div class="report-copy"><p><strong class="copy-passage">Alberta's data-centre queue has grown to 20,525 MW, roughly twice the province's 2025 average internal load, but the queue is a record of requested interconnection capacity rather than a forecast of operating demand.</strong> This paper builds a stage-gated conversion framework that separates requested megawatts from technically studied, financed, contracted, energized, and utilized load.</p><p>The analysis finds that 18.7 GW, or 91% of the non-cancelled queue, remains under the AESO's preliminary ISD review, while only 1.2 GW is both modelled and included in the 2026 Long-term Adequacy Metrics. A probability-weighted scenario model produces a 2030 realized-load range of approximately 0.8 to 4.0 GW and a central estimate near 1.5 GW, far below the headline queue.</p><p>The investment implication is that value should accrue less to raw queue position and more to assets that remove conversion bottlenecks: deliverable generation, substations, firm gas and transmission access, and flexible campuses protected by deposits, milestones, termination payments, and redeployment rights. The paper converts a power-market headline into an underwriting framework for distinguishing bankable demand from optionality.</p></div>
+        </div>
+      </section>
+      <section class="slide-gallery">
+        <div class="wrap slide-gallery-block">
+          <div class="gallery-heading">
+            <h2>Report Gallery</h2>
+            <p>24 visuals from the underlying report and analysis.</p>
+          </div>
+          <div class="slides">
+            
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-01.webp" alt="Cover of Megawatts on Paper by Ivan Imshenetskyy" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-02.webp" alt="Megawatts on Paper research report page 2" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-03.webp" alt="Megawatts on Paper research report page 3" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-04.webp" alt="Megawatts on Paper research report page 4" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-05.webp" alt="Megawatts on Paper research report page 5" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-06.webp" alt="Megawatts on Paper research report page 6" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-07.webp" alt="Megawatts on Paper research report page 7" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-08.webp" alt="Megawatts on Paper research report page 8" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-09.webp" alt="Megawatts on Paper research report page 9" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-10.webp" alt="Megawatts on Paper research report page 10" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-11.webp" alt="Megawatts on Paper research report page 11" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-12.webp" alt="Megawatts on Paper research report page 12" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-13.webp" alt="Megawatts on Paper research report page 13" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-14.webp" alt="Megawatts on Paper research report page 14" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-15.webp" alt="Megawatts on Paper research report page 15" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-16.webp" alt="Megawatts on Paper research report page 16" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-17.webp" alt="Megawatts on Paper research report page 17" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-18.webp" alt="Megawatts on Paper research report page 18" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-19.webp" alt="Megawatts on Paper research report page 19" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-20.webp" alt="Megawatts on Paper research report page 20" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-21.webp" alt="Megawatts on Paper research report page 21" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-22.webp" alt="Megawatts on Paper research report page 22" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-23.webp" alt="Megawatts on Paper research report page 23" loading="lazy">
+    </figure>
+    <figure class="slide-card">
+      <img src="../assets/megawatts-on-paper/megawatts-on-paper-page-24.webp" alt="Megawatts on Paper research report page 24" loading="lazy">
+    </figure>
+          </div>
+          <div class="button-row">
+            <a class="button" href="../index.html">Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <h3>Ivan Imshenetskyy</h3>
+        <span class="socials">
+          <a class="linkedin-icon" href="https://www.linkedin.com/in/imivani/" aria-label="LinkedIn">in</a>
+          <a class="mail-icon" href="mailto:business@imivani.com" aria-label="Email">&#9993;</a>
+        </span>
+        <a class="email" href="mailto:business@imivani.com">business@imivani.com</a>
+      </div>
+    </footer>
+</body>
+</html>
