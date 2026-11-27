@@ -222,6 +222,11 @@ main>.block:first-child{margin-top:0}
 .hero .by{margin-top:12px;font:400 20px/1.5 var(--serif);color:var(--ink-2)}
 .hero .by .tnum{color:var(--muted)}
 
+/* the title sits in the same charcoal as the reel, so the top of the page reads as one dark stage */
+.hero+.deck{margin-top:0;padding-top:0}
+.hero+.deck>.deck-h{padding-top:56px;background:linear-gradient(var(--line-2),var(--line-2)) var(--inset) 0/calc(100% - 2*var(--inset)) 1px no-repeat}
+.dark .btn:hover{color:#141210}
+
 /* 2. slide reel. slides keep their own shape, so one-pagers stand tall */
 .deck{container-type:inline-size;padding-top:64px;padding-bottom:56px}
 .deck-h{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:36px}
@@ -257,6 +262,26 @@ main>.block:first-child{margin-top:0}
 .about .body p{font:400 21px/1.65 var(--serif);color:var(--ink-2);text-wrap:pretty}
 .about .body p+p{margin-top:1.1em}
 .about .body a{text-decoration:underline;text-underline-offset:3px}
+/* the first sentence opens the column, the way a magazine standfirst does */
+.about .body .sf{font:400 clamp(24px,1.95vw,30px)/1.42 var(--serif);color:var(--ink);letter-spacing:-.01em;text-wrap:pretty}
+.about .body .sf+p{margin-top:1.4em}
+/* the lead darkens word by word as it rises into view */
+.js .about .lead .w{color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .5s var(--io)}
+.js .about .lead .w.on{color:var(--ink)}
+
+/* 5. next report: one more case to read before the footer */
+.next-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px 80px;align-items:center;padding-top:88px;padding-bottom:88px}
+.next-k{font:400 22px/1 var(--serif);color:var(--muted)}
+.next-h{margin-top:24px;font:400 clamp(40px,4.4vw,72px)/1.02 var(--serif);letter-spacing:-.028em;text-wrap:balance;transition:color .35s}
+.next-x{margin-top:20px;font:400 20px/1.4 var(--serif);color:var(--ink-2)}
+.next-go{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding-bottom:10px;border-bottom:1px solid var(--line);font:400 20px/1 var(--serif);transition:border-color .3s}
+.next-go .i{transition:transform .45s var(--out)}
+.next-im{overflow:hidden;aspect-ratio:16/9;background:#fff;box-shadow:0 0 0 1px var(--line-2)}
+.next-im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--out)}
+.next-in:hover .next-h{color:var(--brown)}
+.next-in:hover .next-go{border-color:var(--brown)}
+.next-in:hover .next-go .i{transform:translateX(6px)}
+.next-in:hover .next-im img{transform:scale(1.03)}
 
 /* 4. every slide, two to a row (Büro work grid, Pentagram captions) */
 .allslides .pi{padding-top:104px;padding-bottom:112px}
@@ -315,6 +340,10 @@ main>.block:first-child{margin-top:0}
   .about .pi{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px}
   .about .lead{position:static}
   .about .body p{font-size:19px}
+  .about .body .sf{font-size:23px}
+  .hero+.deck>.deck-h{padding-top:40px}
+  .next-in{grid-template-columns:1fr;gap:36px;padding-top:56px;padding-bottom:60px}
+  .next-go{margin-top:32px}
 }
 @media (max-width:900px){.allslides .pi{padding-top:64px;padding-bottom:72px}.sgrid{gap:40px 20px;margin-top:32px}.sgrid figcaption{font-size:17px}}
 @media (max-width:640px){.block .pi{--inset:24px}.sgrid{grid-template-columns:1fr}}
@@ -322,5 +351,6 @@ main>.block:first-child{margin-top:0}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .js .rv{opacity:1;transform:none}
+  .js .about .lead .w{color:var(--ink)}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }

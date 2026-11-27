@@ -60,6 +60,7 @@ RAW = [dict(zip("g t p img d f x".split(), [html.unescape(v) for v in r]))
        for r in re.findall(r'\["(fin|er|fall|ac)","(.*?)","(.*?)","(.*?)","(.*?)","(.*?)","(.*?)"\]', data_js)]
 assert len(RAW) >= 30, len(RAW)
 MEGA_KEY = {"fin": "icbc", "fall": "icbc", "er": "er", "ac": "ac"}
+MEGA_NAME = dict(re.findall(r'(\w+):"([^"]+)"', re.search(r"var MEGA_NAME=\{(.*?)\}", script).group(1)))
 
 # ---------------------------------------------------------------- shared files
 data_js = data_js.replace('var BASE="";', 'var BASE="../";')
@@ -97,6 +98,38 @@ def text(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
+def words(h):
+    """Wrap each word in a span so the lead can light up word by word. Tags pass through untouched."""
+    parts = re.split(r"(<[^>]+>)", h)
+    n = sum(len(p.split()) for p in parts if not p.startswith("<"))
+    out, k = [], [0]
+
+    def w(m):
+        k[0] += 1
+        return f'<span class="w" style="--p:{(k[0] - 1) / max(1, n - 1):.3f}">{m.group(0)}</span>'
+    for p in parts:
+        out.append(p if p.startswith("<") else re.sub(r"\S+", w, p))
+    return "".join(out)
+
+
+ABBR = re.compile(r"\b(?:Corp|Inc|Ltd|Co|St|Mr|Ms|Dr|vs|No|approx|U\.S|e\.g|i\.e)$")
+
+
+def standfirst(p):
+    """Split the first sentence off the body. Returns (first, rest), or None when there is no clean split."""
+    if "<" in p:
+        return None
+    for m in re.finditer(r"(?<=[a-z0-9%)\]])\.\s+(?=[A-Z])", p):
+        head = p[:m.start()]
+        if len(head) < 50 or ABBR.search(head):
+            continue
+        first, rest = p[:m.start() + 1], p[m.end():]
+        if len(first) > 320 or len(rest) < 40:
+            return None
+        return first, rest
+    return None
+
+
 def parse(slug):
     keep = os.path.join(SRC, slug + ".html")
     if not os.path.exists(keep):
@@ -124,7 +157,10 @@ def parse(slug):
     pdf = re.search(r'<a class="button" href="(\.\./assets/docs/[^"]+)">', s)
     d["pdf"] = pdf.group(1) if pdf else ""
     slides = []
-    for src, alt in re.findall(r'<figure class="slide-card">\s*<img src="([^"]+)" alt="([^"]*)"', s):
+    for k, (src, alt) in enumerate(re.findall(r'<figure class="slide-card">\s*<img src="([^"]+)" alt="([^"]*)"', s)):
+        sharp = f"assets/slides/{slug}/{k + 1:02}.webp"  # made by tools/render-slides.py
+        if os.path.exists(os.path.join(SITE, sharp)):
+            src = "../" + sharp
         fp = os.path.normpath(os.path.join(SITE, slug, src))
         w, h = Image.open(fp).size
         slides.append({"src": src, "alt": html.unescape(alt), "w": w, "h": h})
@@ -140,11 +176,36 @@ def page(r, d):
     by += [E(x.replace("Team Members - ", "")) for x in d["extra"]]
     by_html = '&ensp;/&ensp;'.join(by)
     btn = f'<a class="btn" href="{E(d["pdf"])}">Download PDF{DOWN}</a>' if d["pdf"] else ""
-    paras = "\n        ".join(f"<p>{p}</p>" for p in d["paras"])
-    lead = f'<p class="lead rv">{d["lead"]}</p>' if d["lead"] else '<div></div>'
+    ps = list(d["paras"])
+    sf = standfirst(ps[0]) if ps else None
+    if sf:
+        ps[0] = sf[1]
+    paras = (f'<p class="sf">{sf[0]}</p>\n        ' if sf else "") + "\n        ".join(f"<p>{p}</p>" for p in ps)
+    lead = f'<p class="lead rv">{words(d["lead"])}</p>' if d["lead"] else '<div></div>'
     slides_json = json.dumps([[x["src"], x["alt"], x["w"], x["h"]] for x in d["slides"]], ensure_ascii=False).replace("</", "<\\/")
     hdr = header_r.replace(f'data-mega="{MEGA_KEY[r["g"]]}" aria-expanded', f'data-mega="{MEGA_KEY[r["g"]]}" aria-current="true" aria-expanded')
     single = n == 1
+    # the next report in landing-page order, so a reader can keep going
+    nx = RAW[(RAW.index(r) + 1) % len(RAW)]
+    nd = PARSED[nx["p"]]
+    if nd["slides"]:  # its first slide, as a path from this page's folder (every report sits one level down)
+        first = os.path.normpath(os.path.join(SITE, nx["p"], nd["slides"][0]["src"]))
+        nimg = os.path.relpath(first, os.path.join(SITE, r["p"])).replace(os.sep, "/")
+    else:
+        nimg = f'../assets/landing/{nx["img"]}.webp'
+    nxt = f'''
+  <section class="block cream next" aria-label="Next Report">
+    <a class="pi next-in" href="../{nx["p"]}/index.html">
+      <div class="next-t rv">
+        <p class="next-k">Next Report</p>
+        <p class="next-h">{E(nx["t"])}</p>
+        <p class="next-x">{E(MEGA_NAME[nx["g"]])}&ensp;/&ensp;<span class="tnum">{E(nx["d"])}</span></p>
+        <span class="next-go">Read the Report{ARROW_R}</span>
+      </div>
+      <div class="next-im rv"><img src="{E(nimg)}" alt="" loading="lazy" decoding="async"></div>
+    </a>
+  </section>
+'''
     deck = f'''
   <section class="block dark deck ld{' one' if single else ''}" style="--d:2;--r:{ratio:.4f}" id="slides" aria-label="Report Gallery">
     <div class="pi deck-h">
@@ -197,7 +258,7 @@ def page(r, d):
 {hdr}
 
 <main id="top">
-  <section class="block cream hero" aria-label="{E(d["title"])}">
+  <section class="block dark hero" aria-label="{E(d["title"])}">
     <div class="pi">
       <a class="back ld" style="--d:0" href="../index.html#g-{r["g"]}">{ARROW_L}All Reports</a>
       <h1 class="ld{' long' if long_t else ''}" style="--d:1">{E(d["title"])}</h1>
@@ -221,7 +282,7 @@ def page(r, d):
     </div>
   </section>
 
-{grid}
+{grid}{nxt}
   {footer_r}
 </main>
 
@@ -242,10 +303,11 @@ def page(r, d):
 
 VER = hashlib.md5((js + fonts + open(os.path.join(OUT, "report.css"), encoding="utf-8").read()).encode()).hexdigest()[:8]
 only = sys.argv[1:]
+PARSED = {r["p"]: parse(r["p"]) for r in RAW}
 for r in RAW:
     if only and r["p"] not in only:
         continue
-    d = parse(r["p"])
+    d = PARSED[r["p"]]
     out = page(r, d)
     open(os.path.join(SITE, r["p"], "index.html"), "w", encoding="utf-8", newline="\n").write(out)
     print(f'{r["p"]:45} slides={len(d["slides"]):3} paras={len(d["paras"])} lead={"Y" if d["lead"] else "-"} pdf={"Y" if d["pdf"] else "-"} ctx={d["ctx"][:40]!r}')

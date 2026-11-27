@@ -88,6 +88,18 @@
     sgrid.addEventListener("keydown",function(e){var f=e.target.closest("figure");if(f&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLb(+f.dataset.i,true)}});
   }
 
+  /* ---------- the lead lights up word by word as it rises from 80% to 32% of the screen ---------- */
+  var lead=document.querySelector(".about .lead"),lw=lead?[].slice.call(lead.querySelectorAll(".w")):[];
+  if(lw.length){
+    var lp=lw.map(function(w){return parseFloat(w.style.getPropertyValue("--p"))||0}),lraf=0,lastN=-1;
+    var light=function(){lraf=0;var vh=innerHeight,top=lead.getBoundingClientRect().top;
+      var p=RM.matches?1:Math.max(0,Math.min(1,(vh*.8-top)/(vh*.48)));
+      var n=0;lp.forEach(function(v){if(v<=p+1e-6)n++});if(p<=0)n=0;
+      if(n===lastN)return;lastN=n;lw.forEach(function(w,k){w.classList.toggle("on",k<n)})};
+    addEventListener("scroll",function(){if(!lraf)lraf=requestAnimationFrame(light)},{passive:true});
+    addEventListener("resize",light);light();
+  }
+
   /* ---------- fade up on scroll ---------- */
   var rio="IntersectionObserver" in window&&!RM.matches?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
   document.querySelectorAll(".rv").forEach(function(el,k){el.style.setProperty("--rd",(el.parentElement===sgrid?(Array.prototype.indexOf.call(sgrid.children,el)%2)*130:(k%3)*110)+"ms");if(rio)rio.observe(el);else el.classList.add("in")});
