@@ -222,7 +222,6 @@ main>.block:first-child{margin-top:0}
 .hero .by{margin-top:12px;font:400 20px/1.5 var(--serif);color:var(--ink-2)}
 .hero .by .tnum{color:var(--muted)}
 
-/* the title is charcoal like the reel, kept apart from it by the usual gap between blocks */
 .dark .btn:hover{color:#141210}
 
 /* 2. slide reel. slides keep their own shape, so one-pagers stand tall */

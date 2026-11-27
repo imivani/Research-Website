@@ -258,7 +258,7 @@ def page(r, d):
 {hdr}
 
 <main id="top">
-  <section class="block dark hero" aria-label="{E(d["title"])}">
+  <section class="block cream hero" aria-label="{E(d["title"])}">
     <div class="pi">
       <a class="back ld" style="--d:0" href="../index.html#g-{r["g"]}">{ARROW_L}All Reports</a>
       <h1 class="ld{' long' if long_t else ''}" style="--d:1">{E(d["title"])}</h1>
