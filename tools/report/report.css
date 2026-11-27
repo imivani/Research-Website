@@ -68,6 +68,12 @@ main>.block:first-child{margin-top:0}
 /* the first sentence opens the column, the way a magazine standfirst does */
 .about .body .sf{font:400 clamp(24px,1.95vw,30px)/1.42 var(--serif);color:var(--ink);letter-spacing:-.01em;text-wrap:pretty}
 .about .body .sf+p{margin-top:1.4em}
+/* key phrases: darker ink and a highlighter stroke that sweeps across, line by line, once the paragraph is in view */
+.about .body .em{font-weight:400;color:var(--ink);--hl:rgba(216,179,146,.85);
+  background:linear-gradient(transparent 40%,var(--hl) 40%,var(--hl) 96%,transparent 96%) no-repeat 0 0/0% 100%;
+  transition:background-size 1.3s var(--out) calc(var(--k,0)*260ms + 450ms)}
+[data-theme="dark"] .about .body .em{--hl:rgba(216,179,146,.3)}
+.about .body.in .em,html:not(.js) .about .body .em{background-size:100% 100%}
 /* the lead darkens word by word as it rises into view */
 .js .about .lead .w{color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .5s var(--io)}
 .js .about .lead .w.on{color:var(--ink)}

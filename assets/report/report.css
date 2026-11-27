@@ -40,30 +40,36 @@ a:hover .vlink,.vlink:hover{background-size:100% 1px}
 a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 
 /* ---------- header ---------- */
-.head{position:sticky;top:0;z-index:40;margin-left:calc(-1*var(--padl));margin-right:calc(-1*var(--padr));padding-left:var(--padl);padding-right:var(--padr);
-  background:var(--bg);transition:box-shadow .3s}
-.head.scrolled{box-shadow:0 1px 0 var(--line-2)}
-.prog{position:absolute;left:0;right:0;top:0;height:3px;background:var(--brown);transform-origin:left;transform:scaleX(0)}
-.hbar{display:flex;align-items:center;height:80px;max-width:1416px;margin:0 auto}
-.brand{font:400 36px/1 var(--serif);letter-spacing:-.04em;padding:4px 2px}
+/* the bar from the About page: a brown ribbon across the top, the full width of the screen, a hairline under it */
+.head{position:sticky;top:0;z-index:40;margin-left:calc(-1*var(--padl));margin-right:calc(-1*var(--padr));padding-top:8px;
+  --hline:#e6ded4;--rib:#8f5a39;background:color-mix(in srgb,var(--bg) 96%,transparent);border-bottom:1px solid var(--hline);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .42s var(--out),border-color .42s var(--out),background-color .42s var(--out)}
+[data-theme="dark"] .head{--hline:rgba(236,228,214,.14);--rib:#b9825c}
+.head::before{content:"";position:absolute;top:0;left:0;right:0;z-index:2;height:8px;background:var(--rib);transform-origin:left;animation:rib .62s var(--out) .08s both;pointer-events:none}
+@keyframes rib{from{transform:scaleX(0)}}
+.head.scrolled{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom-color:var(--line);box-shadow:0 10px 28px rgba(32,32,32,.08);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brown);transform-origin:left;transform:scaleX(0)}
+.hbar{display:flex;align-items:center;height:76px;padding:0 max(clamp(28px,3vw,48px),var(--padr)) 0 max(clamp(28px,3vw,48px),var(--padl))}
+.brand{font:400 48px/1 var(--serif);letter-spacing:-.03em;padding:4px 2px}
 .nav{position:relative;display:flex;align-items:center;margin-left:auto}
-.nl{position:relative;display:inline-flex;align-items:center;gap:6px;height:80px;padding:0 14px;font:400 17px/1 var(--serif);color:var(--ink);white-space:nowrap;transition:color .2s}
+.nl{position:relative;display:inline-flex;align-items:center;gap:6px;height:76px;padding:0 14px;font:400 17px/1 var(--serif);color:var(--ink);white-space:nowrap;transition:color .2s}
 .nl .i{width:14px;height:14px;stroke-width:1.75;color:var(--muted);transition:transform .3s var(--out)}
 .nl[aria-expanded="true"] .i{transform:rotate(180deg)}
 .nav:hover .nl:not(:hover):not([aria-expanded="true"]){color:var(--muted)}
-.ink{position:absolute;left:0;bottom:22px;height:2px;width:100px;background:var(--brown);transform-origin:left;opacity:0;pointer-events:none;
+.nl[aria-current]{color:var(--brown)}
+.ink{position:absolute;left:0;bottom:20px;height:2px;width:100px;background:var(--brown);transform-origin:left;opacity:0;pointer-events:none;
   transition:transform .45s var(--out),opacity .25s}
-.tools{display:flex;align-items:center;gap:4px;margin-left:12px;padding-left:16px;border-left:1px solid var(--line-2)}
+.tools{display:flex;align-items:center;gap:2px;margin-left:16px}
 .ib{display:grid;place-items:center;width:44px;height:44px;color:var(--ink-2);transition:color .2s,transform .2s}
 .ib:hover{color:var(--brown)}
 .ib .i{width:19px;height:19px}
-.theme{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 10px;font:400 17px/1 var(--serif);color:var(--ink-2)}
-.theme:hover{color:var(--brown)}
-.theme .sw{position:relative;width:20px;height:20px}
-.theme .sw .i{position:absolute;inset:0;width:20px;height:20px;transition:transform .5s var(--out),opacity .3s}
-.theme .moon{opacity:0;transform:rotate(-90deg) scale(.6)}
-[data-theme="dark"] .theme .sun{opacity:0;transform:rotate(90deg) scale(.6)}
-[data-theme="dark"] .theme .moon{opacity:1;transform:none}
+/* the theme switch from the About page: a pill with a moon, a sliding switch and its label */
+.theme{display:inline-flex;align-items:center;gap:10px;height:44px;margin-left:14px;padding:0 18px 0 16px;border:1px solid var(--line);border-radius:999px;background:var(--cream);font:400 17px/1 var(--serif);color:var(--ink);transition:border-color .25s,background-color .25s}
+.theme:hover{border-color:var(--brown)}
+.theme .mo{width:16px;height:16px;fill:var(--brown);stroke:none}
+.theme .trk{position:relative;width:40px;height:22px;border-radius:999px;background:var(--ink);transition:background-color .3s}
+.theme .dot{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);transition:transform .45s var(--out)}
+[data-theme="dark"] .theme .dot{transform:translateX(18px)}
 .menu-btn{display:none}
 
 /* mega menu */
@@ -97,7 +103,7 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 .scrim.on{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 
 /* mobile sheet */
-.sheet{position:fixed;inset:80px 0 0;z-index:39;background:var(--bg);overflow:auto;padding:8px var(--padr) 40px var(--padl);
+.sheet{position:fixed;inset:85px 0 0;z-index:39;background:var(--bg);overflow:auto;padding:8px var(--padr) 40px var(--padl);
   opacity:0;visibility:hidden;transition:opacity .3s var(--io),visibility 0s .3s}
 .sheet.open{opacity:1;visibility:visible;transition:opacity .3s var(--io),visibility 0s}
 .sheet a,.sheet summary{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-2);font:300 28px/34px var(--serif);cursor:pointer;list-style:none}
@@ -169,6 +175,7 @@ html{scrollbar-gutter:stable}
   .mega-prev{padding-left:32px}
   .nl{padding:0 11px}
   .tools .lbl{display:none}
+  .brand{font-size:42px}
 }
 @media (max-width:1100px){
   .nav,.tools .ib.hide-m{display:none}
@@ -177,9 +184,9 @@ html{scrollbar-gutter:stable}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .hbar{height:68px}
-  .sheet{top:68px}
-  .brand{font-size:32px}
+  .hbar{height:64px;padding:0 var(--padr) 0 var(--padl)}
+  .sheet{top:73px}
+  .brand{font-size:36px}
   .block{margin-inline:calc(-1*var(--padl)) calc(-1*var(--padr))}
   .block .frame{padding:64px 20px 72px}
   .foot{margin-bottom:0}
@@ -262,6 +269,12 @@ main>.block:first-child{margin-top:0}
 /* the first sentence opens the column, the way a magazine standfirst does */
 .about .body .sf{font:400 clamp(24px,1.95vw,30px)/1.42 var(--serif);color:var(--ink);letter-spacing:-.01em;text-wrap:pretty}
 .about .body .sf+p{margin-top:1.4em}
+/* key phrases: darker ink and a highlighter stroke that sweeps across, line by line, once the paragraph is in view */
+.about .body .em{font-weight:400;color:var(--ink);--hl:rgba(216,179,146,.85);
+  background:linear-gradient(transparent 40%,var(--hl) 40%,var(--hl) 96%,transparent 96%) no-repeat 0 0/0% 100%;
+  transition:background-size 1.3s var(--out) calc(var(--k,0)*260ms + 450ms)}
+[data-theme="dark"] .about .body .em{--hl:rgba(216,179,146,.3)}
+.about .body.in .em,html:not(.js) .about .body .em{background-size:100% 100%}
 /* the lead darkens word by word as it rises into view */
 .js .about .lead .w{color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .5s var(--io)}
 .js .about .lead .w.on{color:var(--ink)}
