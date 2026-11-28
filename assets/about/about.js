@@ -101,9 +101,9 @@
 
   /* ---------------- mega menu with a live cover preview ---------------- */
   var MEGA={
-    icbc:{n:"I.C.B.C Reports",no:"01",s:G.fin.s,rows:inG("fin").concat(inG("fall")),cols:2,go:"g-fin"},
-    er:{n:"Equity Research & Economic Reports",no:"02",s:G.er.s,rows:inG("er"),cols:1,go:"g-er"},
-    ac:{n:"Academic & Case Reports",no:"04",s:G.ac.s,rows:inG("ac"),cols:1,go:"g-ac"}
+    icbc:{n:"I.C.B.C Reports",h:"I.C.B.C Reports",s:G.fin.s,rows:inG("fin").concat(inG("fall")),cols:2,go:"g-fin"},
+    er:{n:"Equity Research & Economic Reports",h:"Equity Research",s:G.er.s,rows:inG("er"),cols:1,go:"g-er"},
+    ac:{n:"Academic & Case Reports",h:"Academic & Case",s:G.ac.s,rows:inG("ac"),cols:1,go:"g-ac"}
   };
   var mega=document.getElementById("mega"), megaIn=document.getElementById("mega-in"), scrim=document.getElementById("scrim"), openKey=null, mt;
   function shortT(r){return r.t}
@@ -130,9 +130,9 @@
   }
   function buildMega(k){
     var m=MEGA[k], per=Math.ceil(m.rows.length/m.cols);
-    megaIn.innerHTML='<div class="mega-aside"><span class="mi">'+m.no+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.s)+'</p><a class="vlink" href="'+BASE+'index.html#'+m.go+'" data-close>All '+m.rows.length+' reports'+ARROW+'</a></div>'+
+    megaIn.innerHTML='<div class="mega-aside"><h3>'+esc(m.h)+'</h3><p>'+esc(m.s)+'</p><a class="vlink" href="'+BASE+'index.html#'+m.go+'" data-close>All '+m.rows.length+' reports'+ARROW+'</a></div>'+
       '<ul class="mega-list" style="grid-template-rows:repeat('+per+',auto);grid-template-columns:repeat('+m.cols+',minmax(0,1fr))">'+m.rows.map(function(r){
-        return '<li><a href="'+url(r.p)+'" data-i="'+r.i+'"><span>'+star(r)+esc(shortT(r))+'</span>'+(m.cols>1?'':'<span class="tnum">'+r.d+'</span>')+'</a></li>'}).join("")+'</ul>'+
+        return '<li><a href="'+url(r.p)+'" data-i="'+r.i+'"><span>'+esc(shortT(r))+star(r)+'</span>'+(m.cols>1?'':'<span class="tnum">'+r.d+'</span>')+'</a></li>'}).join("")+'</ul>'+
       '<a class="mega-prev" tabindex="-1" aria-hidden="true"><span class="pf"></span><span class="cap"></span></a>';
     preview(m.rows[0]);
     if(!RM.matches) megaIn.querySelectorAll(".mega-aside,.mega-list li,.mega-prev .pf,.mega-prev .cap").forEach(function(el,i){el.animate([{opacity:0},{opacity:1}],{duration:700,delay:100+Math.min(i*20,260),easing:FADE,fill:"backwards"})});

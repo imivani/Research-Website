@@ -110,14 +110,19 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
   box-shadow:0 30px 60px -30px rgba(30,18,8,.35);
   opacity:0;visibility:hidden;transition:opacity .35s var(--io),visibility 0s .35s}
 .mega.open{opacity:1;visibility:visible;transition:opacity .5s var(--io),visibility 0s}
-.mega-in{display:grid;grid-template-columns:230px minmax(0,1fr) 440px;gap:48px;max-width:1416px;margin:0 auto;padding:44px var(--padr) 48px var(--padl)}
-.mega-aside .mi{display:block;font:300 56px/1 var(--serif);color:var(--brown);margin-bottom:14px}
-.mega-aside h3{font:300 32px/38px var(--serif);margin-bottom:12px}
-.mega-aside p{color:var(--ink-2);font:400 18px/26px var(--serif);margin-bottom:22px}
-.mega-list{display:grid;grid-auto-flow:column;column-gap:36px;align-content:start}
-.mega-list a{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font:400 17px/23px var(--serif);color:var(--ink-2);transition:color .3s,padding .6s var(--out)}
-.mega-list a::before{content:"";position:absolute;left:0;top:22px;width:16px;height:1px;background:var(--brown);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
+.mega-in{display:grid;grid-template-columns:250px minmax(0,1fr) 440px;gap:56px;max-width:1416px;margin:0 auto;padding:44px var(--padr) 48px var(--padl)}
+/* a short rule heads the collection; its link sits at the foot of the column, level with the preview's */
+.mega-aside{display:flex;flex-direction:column;align-items:flex-start}
+.mega-aside::before{content:"";width:40px;height:2px;background:var(--brown);margin-bottom:24px}
+.mega-aside h3{font:300 34px/40px var(--serif);letter-spacing:-.008em;margin-bottom:14px}
+.mega-aside p{color:var(--ink-2);font:400 18px/26px var(--serif);margin-bottom:28px;text-wrap:pretty}
+.mega-aside .vlink{margin-top:auto}
+.mega-list{display:grid;grid-auto-flow:column;column-gap:40px;align-content:start}
+.mega-list a{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);box-shadow:0 1px 0 var(--line);font:400 18px/24px var(--serif);color:var(--ink-2);transition:color .3s,padding .6s var(--out)}
+.mega-list a::before{content:"";position:absolute;left:0;top:24px;width:16px;height:1px;background:var(--brown);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
 .mega-list a span:first-child{min-width:0}
+/* the standout star trails the title, so every title starts on the same edge */
+.mega-list .star{margin:0 0 .06em .42em}
 .mega-list a span:last-child{font-size:16px;color:var(--muted);white-space:nowrap}
 .mega-list a.on{color:var(--ink);padding-left:28px}
 .mega-list a.on::before{transform:scaleX(1)}
@@ -385,7 +390,7 @@ html{scrollbar-gutter:stable}
 
 /* responsive */
 @media (max-width:1240px){
-  .mega-in{grid-template-columns:200px minmax(0,1fr) 380px;gap:32px}
+  .mega-in{grid-template-columns:210px minmax(0,1fr) 380px;gap:36px}
   .mega-prev{padding-left:32px}
   .nl{padding:0 11px}
   .nl[aria-current]::after{left:11px;right:11px}
@@ -686,9 +691,9 @@ html{scrollbar-gutter:stable}
 
   /* ---------------- mega menu with a live cover preview ---------------- */
   var MEGA={
-    icbc:{n:"I.C.B.C Reports",no:"01",s:G.fin.s,rows:inG("fin").concat(inG("fall")),cols:2,go:"g-fin"},
-    er:{n:"Equity Research & Economic Reports",no:"02",s:G.er.s,rows:inG("er"),cols:1,go:"g-er"},
-    ac:{n:"Academic & Case Reports",no:"04",s:G.ac.s,rows:inG("ac"),cols:1,go:"g-ac"}
+    icbc:{n:"I.C.B.C Reports",h:"I.C.B.C Reports",s:G.fin.s,rows:inG("fin").concat(inG("fall")),cols:2,go:"g-fin"},
+    er:{n:"Equity Research & Economic Reports",h:"Equity Research",s:G.er.s,rows:inG("er"),cols:1,go:"g-er"},
+    ac:{n:"Academic & Case Reports",h:"Academic & Case",s:G.ac.s,rows:inG("ac"),cols:1,go:"g-ac"}
   };
   var mega=document.getElementById("mega"), megaIn=document.getElementById("mega-in"), scrim=document.getElementById("scrim"), openKey=null, mt;
   function shortT(r){return r.t}
@@ -715,9 +720,9 @@ html{scrollbar-gutter:stable}
   }
   function buildMega(k){
     var m=MEGA[k], per=Math.ceil(m.rows.length/m.cols);
-    megaIn.innerHTML='<div class="mega-aside"><span class="mi">'+m.no+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.s)+'</p><a class="vlink" href="#'+m.go+'" data-close>All '+m.rows.length+' reports'+ARROW+'</a></div>'+
+    megaIn.innerHTML='<div class="mega-aside"><h3>'+esc(m.h)+'</h3><p>'+esc(m.s)+'</p><a class="vlink" href="#'+m.go+'" data-close>All '+m.rows.length+' reports'+ARROW+'</a></div>'+
       '<ul class="mega-list" style="grid-template-rows:repeat('+per+',auto);grid-template-columns:repeat('+m.cols+',minmax(0,1fr))">'+m.rows.map(function(r){
-        return '<li><a href="'+url(r.p)+'" data-i="'+r.i+'"><span>'+star(r)+esc(shortT(r))+'</span>'+(m.cols>1?'':'<span class="tnum">'+r.d+'</span>')+'</a></li>'}).join("")+'</ul>'+
+        return '<li><a href="'+url(r.p)+'" data-i="'+r.i+'"><span>'+esc(shortT(r))+star(r)+'</span>'+(m.cols>1?'':'<span class="tnum">'+r.d+'</span>')+'</a></li>'}).join("")+'</ul>'+
       '<a class="mega-prev" tabindex="-1" aria-hidden="true"><span class="pf"></span><span class="cap"></span></a>';
     preview(m.rows[0]);
     if(!RM.matches) megaIn.querySelectorAll(".mega-aside,.mega-list li,.mega-prev .pf,.mega-prev .cap").forEach(function(el,i){el.animate([{opacity:0},{opacity:1}],{duration:700,delay:100+Math.min(i*20,260),easing:FADE,fill:"backwards"})});
