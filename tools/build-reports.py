@@ -254,7 +254,7 @@ def page(r, d):
 <link rel="manifest" href="/assets/favicon/site.webmanifest?v=20260428">
 <meta name="theme-color" content="#8f5a39">
 {PRELOAD}
-<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}try{{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)document.documentElement.classList.add("hop")}}catch(e){{}}</script>
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}try{{var n=performance.getEntriesByType("navigation")[0],h=document.documentElement,home=function(p){{return /^\/(index\.html)?$/.test(p)}};if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin){{h.classList.add("hop");if(n.type==="back_forward"||(home(location.pathname)&&!home(new URL(document.referrer).pathname)))h.classList.add("vt-back");var v=JSON.parse(sessionStorage.getItem("vt")||"null");if(v&&v.to===location.pathname&&Date.now()-v.t<8000)h.classList.add("vt-cover");setTimeout(function(){{h.classList.remove("vt-back","vt-cover")}},1600)}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="../assets/report/fonts.css?v={VER}">
 <link rel="stylesheet" href="../assets/report/report.css?v={VER}">
 <script src="../assets/report/report.js?v={VER}" defer blocking="render"></script>
@@ -296,6 +296,7 @@ def page(r, d):
     <button class="sq x" id="lb-x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="lb-stage"><img id="lb-img" alt=""></div>
   <div class="lb-bot">
+    <span class="lb-hint" aria-hidden="true">Swipe to browse</span>
     <button class="sq" id="lb-prev" type="button" aria-label="Previous Slide">{ARROW_L}</button>
     <button class="sq" id="lb-next" type="button" aria-label="Next Slide">{ARROW_R}</button>
   </div>
@@ -361,7 +362,7 @@ a = f"""<!doctype html>
 <link rel="manifest" href="/assets/favicon/site.webmanifest?v=20260428">
 <meta name="theme-color" content="#8f5a39">
 <link rel="preload" as="image" href="../assets/images/about-me-aug31-0052.webp" fetchpriority="high">
-<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}try{{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)document.documentElement.classList.add("hop")}}catch(e){{}}</script>
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}try{{var n=performance.getEntriesByType("navigation")[0],h=document.documentElement,home=function(p){{return /^\/(index\.html)?$/.test(p)}};if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin){{h.classList.add("hop");if(n.type==="back_forward"||(home(location.pathname)&&!home(new URL(document.referrer).pathname)))h.classList.add("vt-back");var v=JSON.parse(sessionStorage.getItem("vt")||"null");if(v&&v.to===location.pathname&&Date.now()-v.t<8000)h.classList.add("vt-cover");setTimeout(function(){{h.classList.remove("vt-back","vt-cover")}},1600)}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="../assets/report/fonts.css?v={VER}">
 <link rel="stylesheet" href="../assets/report/report.css?v={VER}">
 <link rel="stylesheet" href="../assets/about/about.css?v={AVER}">

@@ -167,9 +167,47 @@
   sheet.innerHTML='<a href="'+BASE+'index.html">Home</a><a href="'+BASE+'about/index.html">About Me</a>'+
     ["icbc","er","ac"].map(function(k){return '<details><summary>'+esc(MEGA[k].n)+CHEV+'</summary>'+sub(MEGA[k].rows)+'</details>'}).join("")+
     '<a href="https://www.linkedin.com/in/imivani/" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a>';
-  function setSheet(o){mb.setAttribute("aria-expanded",o?"true":"false");sheet.classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
+  Array.prototype.forEach.call(sheet.children,function(c,i){c.style.setProperty("--k",i)});
+  function setSheet(o){mb.setAttribute("aria-expanded",o?"true":"false");mb.setAttribute("aria-label",o?"Close menu":"Menu");sheet.classList.toggle("open",o);document.body.style.overflow=o?"hidden":"";
+    if(!o) sheet.querySelectorAll("details[open]").forEach(function(d){d.open=false;d.classList.remove("on")})}
   mb.addEventListener("click",function(){setSheet(mb.getAttribute("aria-expanded")!=="true")});
-  sheet.addEventListener("click",function(e){if(e.target.closest("a")) setSheet(false)});
+  // a section opens by growing to its height while its rows rise in; opening one closes the others
+  var OUT="cubic-bezier(.22,1,.36,1)";
+  function fold(d,open){
+    var sub=d.querySelector(".sub"); if(!sub) return;
+    sub.getAnimations().forEach(function(a){a.cancel()});
+    if(RM.matches||!sub.animate){d.open=open;d.classList.toggle("on",open);return}
+    if(open){d.open=true;d.classList.add("on");var h=sub.offsetHeight;
+      sub.animate([{height:"0px",paddingTop:"0px",paddingBottom:"0px"},{height:h+"px"}],{duration:Math.min(900,380+h*.4),easing:OUT});
+      Array.prototype.forEach.call(sub.children,function(a,i){a.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:620,delay:80+Math.min(i,12)*38,easing:OUT,fill:"backwards"})});
+    } else {d.classList.remove("on");var h2=sub.offsetHeight;
+      sub.animate([{height:h2+"px",opacity:1},{height:"0px",paddingTop:"0px",paddingBottom:"0px",opacity:0}],{duration:340,easing:"cubic-bezier(.65,0,.35,1)"}).onfinish=function(){d.open=false}}
+  }
+  sheet.addEventListener("click",function(e){
+    var sm=e.target.closest("summary");
+    if(sm){e.preventDefault();var d=sm.parentElement, open=!d.classList.contains("on");
+      sheet.querySelectorAll("details.on").forEach(function(o){if(o!==d) fold(o,false)});fold(d,open);return}
+    if(e.target.closest("a")) setSheet(false)});
+
+  /* a link that carries a cover (a card, the hero, the menu preview, the next report) lends that cover to the page change:
+     it gets the same view-transition-name as the first slide of the report it opens, so the picture travels between the pages */
+  var named=null;
+  function nameCover(el){if(named) named.style.viewTransitionName="";named=el||null;if(el) el.style.viewTransitionName="cover"}
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest("a[href]"); if(!a||a.target==="_blank"||a.origin!==location.origin||a.pathname===location.pathname) return;
+    var el=a.querySelector(".th,.next-im,.pf");
+    if(!el&&a.closest(".mega-list")) el=document.querySelector(".mega.open .pf");
+    if(!el&&a.closest(".stage")) el=document.querySelector(".media img.on");
+    if(!el){var sl=document.querySelector(".reel .slide img");if(sl){var r=sl.getBoundingClientRect();if(r.bottom>90&&r.top<innerHeight) el=sl}}
+    nameCover(el);
+    try{sessionStorage.setItem("vt",JSON.stringify({to:a.pathname,from:location.pathname,t:Date.now()}))}catch(x){}
+  },true);
+  addEventListener("pageshow",function(e){if(e.persisted) nameCover(null)});
+  // a page restored by the back button plays the going-back motion
+  addEventListener("pagereveal",function(e){
+    if(!e.viewTransition||!self.navigation||!navigation.activation||navigation.activation.navigationType!=="traverse") return;
+    root.classList.add("vt-back");setTimeout(function(){root.classList.remove("vt-back")},1200)});
 
   /* fetch the page a pointer is heading for, so the click finds it in the cache. Speculation rules are left out on purpose:
      a page they fetch or render ahead arrives without the dissolve between pages */

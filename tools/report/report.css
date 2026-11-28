@@ -38,7 +38,7 @@ main>.block:first-child{margin-top:0}
 .deck-h .n{font:400 26px/1 var(--serif);color:var(--on-char-2);white-space:nowrap}
 .deck-h .n b{font-weight:400;color:var(--on-char)}
 .arrows{display:flex;gap:8px}
-.reel{position:relative;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-left:var(--inset);padding-right:20cqw;scroll-padding-left:var(--inset);overscroll-behavior-x:contain}
+.reel{position:relative;display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;padding-left:var(--inset);padding-right:20cqw;scroll-padding-left:var(--inset);overscroll-behavior-x:contain}
 .reel::-webkit-scrollbar{display:none}
 .reel.drag{scroll-snap-type:none;cursor:grabbing}
 .reel.drag *{pointer-events:none}
@@ -120,10 +120,13 @@ main>.block:first-child{margin-top:0}
 .lb-top .x{margin-left:auto}
 .lb .sq{border-color:rgba(245,239,231,.25);color:#f5efe7}
 .lb .sq:hover{background:#f5efe7;color:#141210;border-color:#f5efe7}
-.lb-stage{display:grid;place-items:center;padding:0 max(20px,4vw);min-height:0}
-.lb-stage img{max-width:min(1500px,100%);max-height:100%;background:#fff;object-fit:contain;transition:opacity .3s var(--io),transform .5s var(--out)}
+/* one finger moves the slide (the script reads it); two fingers still pinch to zoom */
+.lb-stage{display:grid;place-items:center;padding:0 max(20px,4vw);min-height:0;touch-action:pinch-zoom;overflow:hidden}
+.lb-stage img{max-width:min(1500px,100%);max-height:100%;background:#fff;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;transition:opacity .3s var(--io),transform .5s var(--out)}
 .lb-stage img.swap{opacity:0;transform:scale(.985)}
 .lb-bot{display:flex;justify-content:center;gap:8px;padding:20px}
+.lb-hint{display:none;align-self:center;margin-right:auto;font:400 17px/1 var(--serif);color:#ab9f92}
+@media (hover:none){.lb-hint{display:block}.lb-bot{align-items:center;padding-inline:max(20px,4vw)}}
 
 @media (max-width:900px){
   .hero .pi{padding-top:36px;padding-bottom:44px}

@@ -71,13 +71,42 @@
       var done=function(){li.classList.remove("swap")};(li.decode?li.decode():Promise.resolve()).then(done,done)};
     if(anim&&!RM.matches){li.classList.add("swap");setTimeout(swap,180)}else swap()}
   var lbFromGrid=false;
-  function openLb(i,fromGrid){lbFromGrid=!!fromGrid;lastFocus=document.activeElement;showLb(i);lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";document.getElementById("lb-x").focus()}
+  function openLb(i,fromGrid){lbFromGrid=!!fromGrid;lastFocus=document.activeElement;showLb(i);lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";document.getElementById("lb-x").focus();warmLb()}
   function closeLb(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";if(reel&&N>1&&lbi!==cur&&!lbFromGrid)goSlide(lbi);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
   document.getElementById("lb-x").onclick=closeLb;
   document.getElementById("lb-prev").onclick=function(){showLb(lbi-1,1)};
   document.getElementById("lb-next").onclick=function(){showLb(lbi+1,1)};
   if(N<2){document.getElementById("lb-prev").hidden=true;document.getElementById("lb-next").hidden=true}
-  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("lb-stage"))closeLb()});
+  /* swipe in the viewer: the slide follows the finger. Left or right goes to the next or previous slide, down closes */
+  var stage=lb.querySelector(".lb-stage"),sw=null,swiped=false;
+  function warmLb(){if(N<2)return;[1,-1].forEach(function(d){var im=new Image();im.src=S[(lbi+d+N)%N][0]})}
+  function swipeTo(dir,dx){
+    li.getAnimations().forEach(function(a){a.cancel()});
+    var from="translateX("+dx+"px)";li.style.transform="";li.style.opacity=0;
+    if(RM.matches){showLb(lbi+dir);li.style.opacity="";return}
+    li.animate([{transform:from,opacity:1},{transform:"translateX("+(-dir*55)+"%)",opacity:0}],{duration:170,easing:"cubic-bezier(.4,0,.9,.4)"}).onfinish=function(){
+      lbi=(lbi+dir+N)%N;li.src=S[lbi][0];li.alt=S[lbi][1];ln.textContent=two(lbi)+" / "+N;
+      var show=function(){li.style.opacity="";li.animate([{transform:"translateX("+(dir*28)+"%)",opacity:0},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"});warmLb()};
+      (li.decode?li.decode():Promise.resolve()).then(show,show)};
+  }
+  stage.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;sw={x:e.clientX,y:e.clientY,t:performance.now(),ax:0,dx:0,dy:0,id:e.pointerId};swiped=false});
+  stage.addEventListener("pointermove",function(e){
+    if(!sw||e.pointerId!==sw.id)return;sw.dx=e.clientX-sw.x;sw.dy=e.clientY-sw.y;
+    if(!sw.ax){if(Math.abs(sw.dx)<8&&Math.abs(sw.dy)<8)return;sw.ax=Math.abs(sw.dx)>=Math.abs(sw.dy)?1:2;if(sw.ax===1&&N<2){sw=null;return}
+      try{stage.setPointerCapture(sw.id)}catch(_){}li.style.transition="none"}
+    swiped=true;
+    if(sw.ax===1)li.style.transform="translateX("+sw.dx+"px)";
+    else{var d=Math.max(0,sw.dy);li.style.transform="translateY("+d+"px) scale("+Math.max(.86,1-d/1400)+")";lb.style.background="rgba(14,13,12,"+Math.max(.5,.96-d/700)+")"}});
+  var endSwipe=function(e){
+    if(!sw||(e&&e.pointerId!==sw.id))return;var g=sw;sw=null;if(!g.ax)return;
+    li.style.transition="";lb.style.background="";
+    var fast=performance.now()-g.t<320;
+    if(g.ax===1&&(Math.abs(g.dx)>70||(fast&&Math.abs(g.dx)>28))){swipeTo(g.dx<0?1:-1,g.dx)}
+    else if(g.ax===2&&(g.dy>110||(fast&&g.dy>50))){li.style.transform="";closeLb()}
+    else li.style.transform="";
+    setTimeout(function(){swiped=false},60)};
+  stage.addEventListener("pointerup",endSwipe);stage.addEventListener("pointercancel",endSwipe);
+  lb.addEventListener("click",function(e){if(swiped)return;if(e.target===lb||e.target.classList.contains("lb-stage"))closeLb()});
   document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(N>1&&e.key==="ArrowRight")showLb(lbi+1,1);if(N>1&&e.key==="ArrowLeft")showLb(lbi-1,1)});
 
   /* ---------- every slide, two to a row ---------- */

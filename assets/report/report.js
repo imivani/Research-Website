@@ -167,9 +167,47 @@
   sheet.innerHTML='<a href="'+BASE+'index.html">Home</a><a href="'+BASE+'about/index.html">About Me</a>'+
     ["icbc","er","ac"].map(function(k){return '<details><summary>'+esc(MEGA[k].n)+CHEV+'</summary>'+sub(MEGA[k].rows)+'</details>'}).join("")+
     '<a href="https://www.linkedin.com/in/imivani/" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a>';
-  function setSheet(o){mb.setAttribute("aria-expanded",o?"true":"false");sheet.classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
+  Array.prototype.forEach.call(sheet.children,function(c,i){c.style.setProperty("--k",i)});
+  function setSheet(o){mb.setAttribute("aria-expanded",o?"true":"false");mb.setAttribute("aria-label",o?"Close menu":"Menu");sheet.classList.toggle("open",o);document.body.style.overflow=o?"hidden":"";
+    if(!o) sheet.querySelectorAll("details[open]").forEach(function(d){d.open=false;d.classList.remove("on")})}
   mb.addEventListener("click",function(){setSheet(mb.getAttribute("aria-expanded")!=="true")});
-  sheet.addEventListener("click",function(e){if(e.target.closest("a")) setSheet(false)});
+  // a section opens by growing to its height while its rows rise in; opening one closes the others
+  var OUT="cubic-bezier(.22,1,.36,1)";
+  function fold(d,open){
+    var sub=d.querySelector(".sub"); if(!sub) return;
+    sub.getAnimations().forEach(function(a){a.cancel()});
+    if(RM.matches||!sub.animate){d.open=open;d.classList.toggle("on",open);return}
+    if(open){d.open=true;d.classList.add("on");var h=sub.offsetHeight;
+      sub.animate([{height:"0px",paddingTop:"0px",paddingBottom:"0px"},{height:h+"px"}],{duration:Math.min(900,380+h*.4),easing:OUT});
+      Array.prototype.forEach.call(sub.children,function(a,i){a.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:620,delay:80+Math.min(i,12)*38,easing:OUT,fill:"backwards"})});
+    } else {d.classList.remove("on");var h2=sub.offsetHeight;
+      sub.animate([{height:h2+"px",opacity:1},{height:"0px",paddingTop:"0px",paddingBottom:"0px",opacity:0}],{duration:340,easing:"cubic-bezier(.65,0,.35,1)"}).onfinish=function(){d.open=false}}
+  }
+  sheet.addEventListener("click",function(e){
+    var sm=e.target.closest("summary");
+    if(sm){e.preventDefault();var d=sm.parentElement, open=!d.classList.contains("on");
+      sheet.querySelectorAll("details.on").forEach(function(o){if(o!==d) fold(o,false)});fold(d,open);return}
+    if(e.target.closest("a")) setSheet(false)});
+
+  /* a link that carries a cover (a card, the hero, the menu preview, the next report) lends that cover to the page change:
+     it gets the same view-transition-name as the first slide of the report it opens, so the picture travels between the pages */
+  var named=null;
+  function nameCover(el){if(named) named.style.viewTransitionName="";named=el||null;if(el) el.style.viewTransitionName="cover"}
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest("a[href]"); if(!a||a.target==="_blank"||a.origin!==location.origin||a.pathname===location.pathname) return;
+    var el=a.querySelector(".th,.next-im,.pf");
+    if(!el&&a.closest(".mega-list")) el=document.querySelector(".mega.open .pf");
+    if(!el&&a.closest(".stage")) el=document.querySelector(".media img.on");
+    if(!el){var sl=document.querySelector(".reel .slide img");if(sl){var r=sl.getBoundingClientRect();if(r.bottom>90&&r.top<innerHeight) el=sl}}
+    nameCover(el);
+    try{sessionStorage.setItem("vt",JSON.stringify({to:a.pathname,from:location.pathname,t:Date.now()}))}catch(x){}
+  },true);
+  addEventListener("pageshow",function(e){if(e.persisted) nameCover(null)});
+  // a page restored by the back button plays the going-back motion
+  addEventListener("pagereveal",function(e){
+    if(!e.viewTransition||!self.navigation||!navigation.activation||navigation.activation.navigationType!=="traverse") return;
+    root.classList.add("vt-back");setTimeout(function(){root.classList.remove("vt-back")},1200)});
 
   /* fetch the page a pointer is heading for, so the click finds it in the cache. Speculation rules are left out on purpose:
      a page they fetch or render ahead arrives without the dissolve between pages */
@@ -310,13 +348,42 @@
       var done=function(){li.classList.remove("swap")};(li.decode?li.decode():Promise.resolve()).then(done,done)};
     if(anim&&!RM.matches){li.classList.add("swap");setTimeout(swap,180)}else swap()}
   var lbFromGrid=false;
-  function openLb(i,fromGrid){lbFromGrid=!!fromGrid;lastFocus=document.activeElement;showLb(i);lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";document.getElementById("lb-x").focus()}
+  function openLb(i,fromGrid){lbFromGrid=!!fromGrid;lastFocus=document.activeElement;showLb(i);lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";document.getElementById("lb-x").focus();warmLb()}
   function closeLb(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";if(reel&&N>1&&lbi!==cur&&!lbFromGrid)goSlide(lbi);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
   document.getElementById("lb-x").onclick=closeLb;
   document.getElementById("lb-prev").onclick=function(){showLb(lbi-1,1)};
   document.getElementById("lb-next").onclick=function(){showLb(lbi+1,1)};
   if(N<2){document.getElementById("lb-prev").hidden=true;document.getElementById("lb-next").hidden=true}
-  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("lb-stage"))closeLb()});
+  /* swipe in the viewer: the slide follows the finger. Left or right goes to the next or previous slide, down closes */
+  var stage=lb.querySelector(".lb-stage"),sw=null,swiped=false;
+  function warmLb(){if(N<2)return;[1,-1].forEach(function(d){var im=new Image();im.src=S[(lbi+d+N)%N][0]})}
+  function swipeTo(dir,dx){
+    li.getAnimations().forEach(function(a){a.cancel()});
+    var from="translateX("+dx+"px)";li.style.transform="";li.style.opacity=0;
+    if(RM.matches){showLb(lbi+dir);li.style.opacity="";return}
+    li.animate([{transform:from,opacity:1},{transform:"translateX("+(-dir*55)+"%)",opacity:0}],{duration:170,easing:"cubic-bezier(.4,0,.9,.4)"}).onfinish=function(){
+      lbi=(lbi+dir+N)%N;li.src=S[lbi][0];li.alt=S[lbi][1];ln.textContent=two(lbi)+" / "+N;
+      var show=function(){li.style.opacity="";li.animate([{transform:"translateX("+(dir*28)+"%)",opacity:0},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"});warmLb()};
+      (li.decode?li.decode():Promise.resolve()).then(show,show)};
+  }
+  stage.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;sw={x:e.clientX,y:e.clientY,t:performance.now(),ax:0,dx:0,dy:0,id:e.pointerId};swiped=false});
+  stage.addEventListener("pointermove",function(e){
+    if(!sw||e.pointerId!==sw.id)return;sw.dx=e.clientX-sw.x;sw.dy=e.clientY-sw.y;
+    if(!sw.ax){if(Math.abs(sw.dx)<8&&Math.abs(sw.dy)<8)return;sw.ax=Math.abs(sw.dx)>=Math.abs(sw.dy)?1:2;if(sw.ax===1&&N<2){sw=null;return}
+      try{stage.setPointerCapture(sw.id)}catch(_){}li.style.transition="none"}
+    swiped=true;
+    if(sw.ax===1)li.style.transform="translateX("+sw.dx+"px)";
+    else{var d=Math.max(0,sw.dy);li.style.transform="translateY("+d+"px) scale("+Math.max(.86,1-d/1400)+")";lb.style.background="rgba(14,13,12,"+Math.max(.5,.96-d/700)+")"}});
+  var endSwipe=function(e){
+    if(!sw||(e&&e.pointerId!==sw.id))return;var g=sw;sw=null;if(!g.ax)return;
+    li.style.transition="";lb.style.background="";
+    var fast=performance.now()-g.t<320;
+    if(g.ax===1&&(Math.abs(g.dx)>70||(fast&&Math.abs(g.dx)>28))){swipeTo(g.dx<0?1:-1,g.dx)}
+    else if(g.ax===2&&(g.dy>110||(fast&&g.dy>50))){li.style.transform="";closeLb()}
+    else li.style.transform="";
+    setTimeout(function(){swiped=false},60)};
+  stage.addEventListener("pointerup",endSwipe);stage.addEventListener("pointercancel",endSwipe);
+  lb.addEventListener("click",function(e){if(swiped)return;if(e.target===lb||e.target.classList.contains("lb-stage"))closeLb()});
   document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(N>1&&e.key==="ArrowRight")showLb(lbi+1,1);if(N>1&&e.key==="ArrowLeft")showLb(lbi-1,1)});
 
   /* ---------- every slide, two to a row ---------- */
