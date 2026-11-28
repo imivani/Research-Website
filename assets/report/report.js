@@ -55,6 +55,7 @@
     ["fall","Galaxy Resources","galaxyresources","galaxy","Aug 2025","11 visuals","This case evaluated how Galaxy Resources should manage interest rate risk for the Eagle Creek nickel project."],
     ["fall","Ptarmigan Resources","ptarmigan","ptarmigan","Jul 2025","18 visuals","With nearly all personal wealth tied to Ptarmigan Resources, the owner had to choose between an all cash offer and a higher risk share exchange."],
     ["fall","Cataraqui Building Supplies","cataraqui-building-supplies","cataraqui","Jul 2025","12 visuals","Rapid growth had strained working capital, forcing the company to rely on expensive trade credit."],
+    ["ac","Novo Nordisk: Losing the Market It Created","novo-nordisk","novo-nordisk","Nov 2026","PDF deck","A strategic assessment for Novo Nordisk’s board recommending three price tiers for its GLP-1 medicines, starting with a C$5M Ontario pilot of an approved but unused semaglutide brand."],
     ["ac","DateFlow Document-to-Calendar Concept","dateflow","dateflow","Apr 2026","PDF deck","DateFlow is a document-to-calendar concept presented through an ENTI 317 slide deck."],
     ["ac","BTMA 317 Final Report","btma-og-data-to-drive-commercial-decisions","btma","Dec 2025","9 visuals","An analysis of governance failure, capital structure pressure, and leadership accountability."],
     ["ac","The Lehman Brothers Collapse","the-lehman-brothers-collapse","lehman","Fall 2025","9 visuals","In the years leading up to 2008, Lehman Brothers transformed leverage into a growth strategy and dissent into a liability."],
@@ -66,7 +67,7 @@
   function inG(g){return R.filter(function(r){return r.g===g})}
   function src(r){return BASE+"assets/landing/"+r.img+".webp"}
   // the reports Ivan counts as his best get a small star before their title
-  var STAR={hydroone:1,rogers:1,sde:1};
+  var STAR={hydroone:1,rogers:1,sde:1,"novo-nordisk":1};
   function star(r){return STAR[r.p]?'<svg class="star" viewBox="0 0 24 24" role="img" aria-label="Standout report"><title>Standout report</title><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.9l-5.8 3.2 1.4-6.4-4.9-4.4 6.5-.7z"/></svg>':""}
 
   /* ---------------- header: progress, theme ---------------- */
@@ -211,9 +212,9 @@
   /* ---------------- press feedback ---------------- */
   (function(){
     if(RM.matches||!Element.prototype.animate) return;
-    var SEL=".btn,.ob,.rb,.tab,.pp,.theme,.ib,.sortb,.nl,.brand,.vlink,.card,.feat,.gf-col a,.gf-copy,.mega-list a,.sub a,.segs button";
+    var SEL=".btn,.ob,.rb,.pick,.pp,.theme,.ib,.sort button,.reset,.clr,.nl,.brand,.vlink,.card,.feat,.gf-col a,.gf-copy,.mega-list a,.sub a,.segs button";
     var held=null, anim=null;
-    function scaleOf(el){return el.matches(".card,.feat")?.985:el.matches(".nl,.vlink,.gf-col a,.gf-copy,.mega-list a,.sub a,.brand")?.96:.955}
+    function scaleOf(el){return el.matches(".card,.feat,.pick")?.985:el.matches(".nl,.vlink,.gf-col a,.gf-copy,.mega-list a,.sub a,.brand")?.96:.955}
     document.addEventListener("pointerdown",function(e){if(e.button!==0)return;var el=e.target.closest(SEL);if(!el)return;
       held=el; anim=el.animate([{scale:1},{scale:scaleOf(el)}],{duration:160,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"})});
     function release(){if(!held)return;var el=held, k=scaleOf(el);held=null;

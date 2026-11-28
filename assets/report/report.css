@@ -80,7 +80,7 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 .mega-in{display:grid;grid-template-columns:230px minmax(0,1fr) 440px;gap:48px;max-width:1416px;margin:0 auto;padding:44px var(--padr) 48px var(--padl)}
 .mega-aside .mi{display:block;font:300 56px/1 var(--serif);color:var(--brown);margin-bottom:14px}
 .mega-aside h3{font:300 32px/38px var(--serif);margin-bottom:12px}
-.mega-aside p{color:var(--ink-2);font-size:15px;line-height:24px;margin-bottom:22px}
+.mega-aside p{color:var(--ink-2);font:400 18px/26px var(--serif);margin-bottom:22px}
 .mega-list{display:grid;grid-auto-flow:column;column-gap:36px;align-content:start}
 .mega-list a{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font:400 17px/23px var(--serif);color:var(--ink-2);transition:color .3s,padding .6s var(--out)}
 .mega-list a::before{content:"";position:absolute;left:0;top:22px;width:16px;height:1px;background:var(--brown);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
@@ -96,7 +96,7 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 .mega-prev .cap{display:block;margin-top:24px}
 .mega-prev .k{display:block;font:400 16px/22px var(--serif);color:#ab9f92}
 .mega-prev b{display:block;margin-top:6px;font:300 28px/34px var(--serif);letter-spacing:-.005em;font-weight:300}
-.mega-prev p{margin-top:12px;font-size:15px;line-height:24px;color:#c9bfb2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mega-prev p{margin-top:12px;font:400 18px/26px var(--serif);color:#c9bfb2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .mega-prev .vlink{margin-top:18px;color:#f5efe7}
 .mega-prev .k,.mega-prev b,.mega-prev p,.mega-prev .vlink{will-change:opacity}
 .scrim{position:fixed;inset:0;z-index:35;background:rgba(20,14,8,.28);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
@@ -121,6 +121,7 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 .block.dark{background:var(--char);color:var(--on-char);--ink:#f5efe7;--ink-2:#d6ccbf;--muted:#ab9f92;--brown:#d8b392;--line:rgba(245,239,231,.2);--line-2:rgba(245,239,231,.1);--btn:#f5efe7;--btn-fg:#141210}
 .block .frame{padding-top:88px;padding-bottom:96px}
 .all{margin-top:120px}
+.all .frame{padding-bottom:60px}
 
 
 /* footer */
