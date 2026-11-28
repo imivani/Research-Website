@@ -226,57 +226,32 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 .clr{font:400 17px/1 var(--serif);color:var(--muted);transition:color .2s}
 .clr:hover{color:var(--ink)}
 
-/* each collection is a tile; one frame marks the chosen tile and slides to whichever is picked next */
-.pk-label{margin-top:44px;font:400 18px/1.4 var(--serif);color:var(--muted)}
-.picker{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-.pick-sel{position:absolute;left:0;top:0;border:1px solid var(--brown);background:rgba(216,179,146,.09);box-shadow:inset 0 2px 0 var(--brown);pointer-events:none;
-  transition:transform .7s var(--out),width .7s var(--out),height .7s var(--out)}
-.pick{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:26px 28px 30px;color:var(--muted);border:1px solid var(--line-2);transition:border-color .35s var(--io)}
-.pick[aria-selected="true"]{border-color:transparent}
-.pick:focus-visible{outline-offset:2px}
-/* where the covers are hidden, a ring says which tile is on */
-.pk-r{display:none;position:absolute;right:14px;top:14px;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s}
-.pk-r::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--brown);transform:scale(0);transition:transform .5s var(--out)}
-.pick[aria-selected="true"] .pk-r{box-shadow:inset 0 0 0 1px var(--brown)}
-.pick[aria-selected="true"] .pk-r::after{transform:scale(1)}
-.pk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%}
-.pk-n{font:300 84px/.86 var(--serif);letter-spacing:-.02em;transition:color .5s var(--io)}
-/* three covers lie in a loose pile, the front one whole; the pile fans out under the pointer */
-.pk-cv{position:relative;flex:none;width:128px;height:74px;margin-top:2px}
-.pk-cv img{position:absolute;left:0;bottom:0;width:104px;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff;
-  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 12px 22px -10px rgba(0,0,0,.75);filter:grayscale(1) brightness(.52);transition:transform .9s var(--out),filter .6s var(--io)}
-.pk-cv img:nth-last-child(2){transform:translate(12px,-8px);filter:grayscale(1) brightness(.4)}
-.pk-cv img:nth-last-child(3){transform:translate(24px,-16px);filter:grayscale(1) brightness(.3)}
-.pk-t{margin-top:30px;font:300 32px/38px var(--serif);letter-spacing:-.008em;color:var(--ink-2);transition:color .4s var(--io)}
-.pk-s{margin-top:6px;font:400 17px/24px var(--serif);text-wrap:balance}
+/* collections are one row of tabs on a rule, each with its count; a short line under the chosen tab slides to the next one picked */
+.fbar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:end;margin-top:34px}
+.fbar::before{content:"";grid-area:1/1/2/-1;align-self:end;height:1px;background:var(--line-2)}
+.picker{grid-area:1/1;position:relative;display:flex;gap:44px}
+.pick-sel{position:absolute;left:0;bottom:0;z-index:1;height:2px;background:var(--brown);pointer-events:none;transition:transform .6s var(--out),width .6s var(--out)}
+.pick{flex:none;display:inline-flex;align-items:baseline;gap:7px;padding:12px 0 17px;font:300 25px/32px var(--serif);letter-spacing:-.006em;white-space:nowrap;color:var(--muted);transition:color .3s var(--io)}
+.pk-n{font:400 15px/1 var(--serif);letter-spacing:0;transform:translateY(-9px);transition:color .3s var(--io)}
+.pick[aria-selected="true"]{color:var(--ink)}
 .pick[aria-selected="true"] .pk-n{color:var(--brown)}
-.pick[aria-selected="true"] .pk-t{color:var(--ink)}
-.pick[aria-selected="true"] .pk-cv img{filter:none}
-.pick[aria-selected="true"] .pk-cv img:nth-last-child(2){filter:brightness(.8)}
-.pick[aria-selected="true"] .pk-cv img:nth-last-child(3){filter:brightness(.6)}
-@media (hover:hover) and (pointer:fine){
-  .pick:hover{border-color:var(--line)}
-  .pick[aria-selected="true"]:hover{border-color:transparent}
-  .pick:hover .pk-t{color:var(--ink)}
-  .pick:hover .pk-cv img{filter:none}
-  .pick:hover .pk-cv img:nth-last-child(2){transform:translate(17px,-11px);filter:brightness(.8)}
-  .pick:hover .pk-cv img:nth-last-child(3){transform:translate(34px,-22px);filter:brightness(.6)}
-}
-/* the four cells arrive one after another */
-.js .picker.rv,.js .picker.rv.rw{opacity:1;transform:none}
-.js .picker .pick{transition:opacity 1.1s var(--io) calc(var(--n,0)*110ms),transform 1.3s var(--out) calc(var(--n,0)*110ms)}
-.js .picker:not(.in) .pick{opacity:0;transform:translateY(18px)}
+.pick:focus-visible{outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.pick:hover{color:var(--ink)}}
 
-.status{display:flex;align-items:baseline;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;margin-top:26px}
-.count{font:300 22px/30px var(--serif);color:var(--muted)}
+.count{grid-area:2/1/3/-1;margin-top:18px;font:300 19px/26px var(--serif);color:var(--muted)}
 .count b{font-weight:300;color:var(--ink)}
 .reset{margin-left:20px;padding:4px 0;font:400 17px/24px var(--serif);color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;transition:color .2s,text-decoration-color .2s}
 .reset:hover{color:var(--ink);text-decoration-color:currentColor}
-.sort{display:flex;align-items:baseline;gap:4px 26px;flex-wrap:wrap;font:400 19px/26px var(--serif)}
+.sort{grid-area:1/2;display:flex;align-items:baseline;gap:26px;padding-bottom:13px;font:400 19px/26px var(--serif)}
 .sort-l{color:var(--muted)}
 .sort button{padding:4px 0 7px;color:var(--muted);background:linear-gradient(var(--brown),var(--brown)) 0 100%/0 1px no-repeat;transition:color .3s,background-size .6s var(--out)}
 .sort button:hover{color:var(--ink)}
 .sort button[aria-checked="true"]{color:var(--ink);background-size:100% 1px}
+/* on phones the four sort options fold into one native menu */
+.sortsel{display:none;position:relative;align-items:baseline;gap:8px;font:400 16px/24px var(--serif);color:var(--muted)}
+.sortsel select{-webkit-appearance:none;appearance:none;padding:8px 20px 8px 0;margin:-8px 0;color:var(--ink);cursor:pointer}
+.sortsel option{color:#1c1a17;background:#fff}
+.sortsel .i{position:absolute;right:0;top:50%;width:13px;height:13px;margin-top:-6px;color:var(--muted);pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* section heads, as on the live site */
@@ -428,7 +403,9 @@ html{scrollbar-gutter:stable}
   .below{grid-template-columns:minmax(0,1fr);gap:0}
   .panel{margin:-80px 28px 0}
   .ctrl{justify-content:space-between;padding:22px 28px 0}
-  .picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .picker{grid-area:1/1/2/-1}
+  .count{grid-area:2/1;margin-top:16px;align-self:baseline}
+  .sort{grid-area:2/2;padding-bottom:0;margin-top:12px;align-self:baseline}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -454,22 +431,16 @@ html{scrollbar-gutter:stable}
   .allhead{display:block}
   .search{width:100%;margin:22px 0 0}
   .search input{font-size:20px;line-height:28px}
-  .pk-label{margin-top:30px;font-size:17px}
-  .picker{gap:10px;margin-top:12px}
-  .pick{padding:18px 16px 20px}
-  .pk-r{display:block}
-  .pk-n{font-size:56px}
-  .pk-cv{display:none}
-  .pk-t{margin-top:18px;font-size:23px;line-height:28px}
-  .pk-s{font-size:15px;line-height:21px}
-  .status{display:block;margin-top:22px}
-  .count{font-size:20px;line-height:28px}
-  /* sort becomes a four-part switch */
-  .sort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;font-size:16px;border:1px solid var(--line-2)}
-  .sort-l{display:none}
-  .sort button{padding:11px 4px 12px;text-align:center;background:none;border-left:1px solid var(--line-2);transition:color .3s,background-color .3s}
-  .sort button:first-of-type{border-left:0}
-  .sort button[aria-checked="true"]{background:rgba(216,179,146,.12);color:var(--brown);box-shadow:inset 0 -2px 0 var(--brown)}
+  /* the tab row runs to both screen edges and scrolls sideways if it has to */
+  .fbar{margin-top:18px;column-gap:16px}
+  .fbar::before{display:none}
+  .picker{gap:24px;margin-inline:-20px;padding-inline:20px;border-bottom:1px solid var(--line-2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .picker::-webkit-scrollbar{display:none}
+  .pick{padding:10px 0 13px;font-size:18px;line-height:26px}
+  .pk-n{font-size:12px;transform:translateY(-6px)}
+  .count{margin-top:14px;font-size:16px;line-height:24px}
+  .sort{display:none}
+  .sortsel{grid-area:2/2;display:inline-flex;margin-top:14px}
   .pdesc,.ds,.feat .ds{font-size:18px;line-height:27px}
   .shead{flex-direction:column;align-items:flex-start;gap:16px}
   .shead .t{gap:14px}
@@ -566,11 +537,11 @@ html{scrollbar-gutter:stable}
           <button class="clr" id="clr" type="button" hidden>Clear</button>
         </label>
       </div>
-      <p class="pk-label">Filter by collection</p>
-      <div class="picker rv" id="tabs" role="tablist" aria-label="Filter by collection"></div>
-      <div class="status rv">
+      <div class="fbar rv">
+        <div class="picker" id="tabs" role="tablist" aria-label="Filter by collection"></div>
         <p class="count tnum"><span id="count">Showing all <b>33</b> reports</span><button class="reset" id="reset" type="button" hidden>Reset</button><span class="sr" id="count-sr" aria-live="polite"></span></p>
         <div class="sort" id="sort" role="radiogroup" aria-label="Sort reports"><span class="sort-l" aria-hidden="true">Sort</span></div>
+        <label class="sortsel"><span aria-hidden="true">Sort</span><select id="sortsel" aria-label="Sort reports"></select><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
       </div>
     </div>
   </section>
@@ -901,16 +872,18 @@ html{scrollbar-gutter:stable}
   var SORT=[{k:"ed",n:"Editorial"},{k:"new",n:"Newest"},{k:"old",n:"Oldest"},{k:"az",n:"A to Z"}];
   var state={tab:"all",q:"",sort:"ed"};
   var tabs=document.getElementById("tabs");
-  // each collection is a cell: its count, a short stack of covers, its name and a line about it
-  tabs.innerHTML=TABS.map(function(t,i){var n=R.filter(function(r){return t.gs.indexOf(r.g)>-1}).length, on=t.k===state.tab;
-    return '<button class="pick" type="button" role="tab" data-tab="'+t.k+'" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" style="--n:'+i+'">'+
-      '<span class="pk-top"><span class="pk-n tnum">'+n+'</span><span class="pk-cv" aria-hidden="true">'+t.cv.map(function(c){return '<img src="assets/landing/'+c+'.webp" alt="" loading="lazy" decoding="async">'}).join("")+'</span></span>'+
-      '<span class="pk-t">'+esc(t.n)+'</span><span class="pk-s">'+esc(t.s)+'</span><span class="pk-r" aria-hidden="true"></span></button>'}).join("")+'<span class="pick-sel" aria-hidden="true"></span>';
+  // each collection is a tab: its name, then its count set small beside it
+  tabs.innerHTML=TABS.map(function(t){var n=R.filter(function(r){return t.gs.indexOf(r.g)>-1}).length, on=t.k===state.tab;
+    return '<button class="pick" type="button" role="tab" data-tab="'+t.k+'" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" aria-label="'+esc(t.n)+', '+n+' reports">'+
+      esc(t.n)+'<span class="pk-n tnum" aria-hidden="true">'+n+'</span></button>'}).join("")+'<span class="pick-sel" aria-hidden="true"></span>';
   var psel=tabs.querySelector(".pick-sel");
   function moveSel(still){
     var b=tabs.querySelector('.pick[aria-selected="true"]'); if(!b) return;
     if(still) psel.style.transition="none";
-    psel.style.width=b.offsetWidth+"px";psel.style.height=b.offsetHeight+"px";psel.style.transform="translate("+b.offsetLeft+"px,"+b.offsetTop+"px)";
+    psel.style.width=b.offsetWidth+"px";psel.style.transform="translateX("+b.offsetLeft+"px)";
+    // on phones the row scrolls sideways: bring the chosen tab fully into view
+    if(tabs.scrollWidth>tabs.clientWidth+1){var pad=parseFloat(getComputedStyle(tabs).paddingLeft)||0,l=b.offsetLeft-pad,r=b.offsetLeft+b.offsetWidth+pad-tabs.clientWidth,x=tabs.scrollLeft;
+      if(l<x)x=l;else if(r>x)x=r;if(x!==tabs.scrollLeft)tabs.scrollTo({left:x,behavior:still||RM.matches?"auto":"smooth"})}
     if(still){void psel.offsetWidth;psel.style.transition=""}
   }
   moveSel(true);addEventListener("resize",function(){moveSel(true)});addEventListener("load",function(){moveSel(true)});
@@ -928,7 +901,10 @@ html{scrollbar-gutter:stable}
 
   var sortEl=document.getElementById("sort");
   sortEl.insertAdjacentHTML("beforeend",SORT.map(function(o){return '<button type="button" role="radio" data-sort="'+o.k+'" aria-checked="'+(o.k===state.sort)+'">'+esc(o.n)+'</button>'}).join(""));
-  function setSort(k){state.sort=k;sortEl.querySelectorAll("[data-sort]").forEach(function(o){o.setAttribute("aria-checked",o.dataset.sort===k?"true":"false")})}
+  var sortSel=document.getElementById("sortsel");
+  sortSel.innerHTML=SORT.map(function(o){return '<option value="'+o.k+'"'+(o.k===state.sort?" selected":"")+'>'+esc(o.n)+'</option>'}).join("");
+  function setSort(k){state.sort=k;sortSel.value=k;sortEl.querySelectorAll("[data-sort]").forEach(function(o){o.setAttribute("aria-checked",o.dataset.sort===k?"true":"false")})}
+  sortSel.addEventListener("change",function(){if(sortSel.value===state.sort)return;setSort(sortSel.value);render(true)});
   sortEl.addEventListener("click",function(e){var b=e.target.closest("[data-sort]");if(!b||b.dataset.sort===state.sort)return;setSort(b.dataset.sort);render(true)});
 
   var q=document.getElementById("q"), clr=document.getElementById("clr"), searchEl=document.getElementById("search"), qt;
