@@ -108,18 +108,9 @@ main>.block:first-child{margin-top:0}
 /* motion: the same settle and fade-up as the landing page */
 .ld{animation:settle 1.4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0)*140ms + 80ms)}
 @keyframes settle{from{opacity:0;transform:translateY(18px)}}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--io),transform 1.4s var(--out);transition-delay:var(--rd,0ms)}
-.js .rv.in{opacity:1;transform:none}
-
-/* page changes: the header holds still while the page under it crossfades and settles */
-.head{view-transition-name:site-head}
-.mega{view-transition-name:site-mega}
-::view-transition-old(root){animation:vtOut .26s cubic-bezier(.65,0,.35,1) both}
-::view-transition-new(root){animation:vtIn .62s cubic-bezier(.22,1,.36,1) .06s both}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
-.vt-theme::view-transition-old(root){animation:vtFo .5s cubic-bezier(.65,0,.35,1) both}
-.vt-theme::view-transition-new(root){animation:vtFi .5s cubic-bezier(.65,0,.35,1) both}
+.hop .ld{animation:none}
+.js .rv{transition:opacity 1.2s var(--io),transform 1.4s var(--out);transition-delay:var(--rd,0ms)}
+.js .rv.rw{opacity:0;transform:translateY(24px);transition:none}
 
 /* slide viewer */
 .lb{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto 1fr auto;background:rgba(14,13,12,.96);color:#f5efe7;opacity:0;pointer-events:none;transition:opacity .4s var(--io)}
@@ -158,7 +149,7 @@ main>.block:first-child{margin-top:0}
 @media (max-width:520px){.deck-h h2{font-size:30px}.deck-h .arrows{display:none}}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
-  .js .rv{opacity:1;transform:none}
+  .js .rv.rw{opacity:1;transform:none}
   .js .about .lead .w{color:var(--ink)}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }

@@ -101,5 +101,5 @@
   }
 
   /* ---------- fade up on scroll ---------- */
-  var rio="IntersectionObserver" in window&&!RM.matches?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
-  document.querySelectorAll(".rv").forEach(function(el,k){el.style.setProperty("--rd",(el.parentElement===sgrid?(Array.prototype.indexOf.call(sgrid.children,el)%2)*130:(k%3)*110)+"ms");if(rio)rio.observe(el);else el.classList.add("in")});
+  var rio="IntersectionObserver" in window&&!RM.matches?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("rw");e.target.classList.add("in");rio.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
+  document.querySelectorAll(".rv").forEach(function(el,k){el.style.setProperty("--rd",(el.parentElement===sgrid?(Array.prototype.indexOf.call(sgrid.children,el)%2)*130:(k%3)*110)+"ms");if(!rio||el.getBoundingClientRect().top<innerHeight*.96){el.classList.add("in");return}el.classList.add("rw");rio.observe(el)});

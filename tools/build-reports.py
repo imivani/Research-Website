@@ -51,7 +51,7 @@ landing_css = "\n".join(css_parts) + "\n/* responsive, shared parts */\n" + "\n"
 
 header = between(LANDING, '<header class="head"', '<nav class="sheet" id="sheet" aria-label="Menu"></nav>') + '<nav class="sheet" id="sheet" aria-label="Menu"></nav>'
 footer = between(LANDING, '<footer class="block dark foot"', "</footer>") + "</footer>"
-script = between(LANDING, "<script>\n(function(){", "</script>\n\n</body>", inclusive_a=False)
+script = between(LANDING, "<script>\n(function(){", "</script>\n<span id=\"eof\" hidden></span>\n</body>", inclusive_a=False)
 data_js = between(script, '  var BASE="";', "  /* ---------------- header: progress, theme")
 head_js = between(script, "  /* ---------------- header: progress, theme", "  /* ---------------- hero carousel")
 tail_js = re.search(r"  var MEGA_NAME=.*?\n", script).group(0) + script[script.index("  /* ---------------- smooth in-page travel"):script.rindex("})();")]
@@ -237,6 +237,8 @@ def page(r, d):
     </div>
   </section>
 ''' if n > 3 else ""
+    # the first slide is fetched with the page, since the reel that shows it is built by script
+    PRELOAD = f'<link rel="preload" as="image" href="{E(d["slides"][0]["src"])}" fetchpriority="high">' if n else ""
     return f'''<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -251,13 +253,11 @@ def page(r, d):
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png?v=20260428">
 <link rel="manifest" href="/assets/favicon/site.webmanifest?v=20260428">
 <meta name="theme-color" content="#8f5a39">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap">
-<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+{PRELOAD}
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}try{{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)document.documentElement.classList.add("hop")}}catch(e){{}}</script>
 <link rel="stylesheet" href="../assets/report/fonts.css?v={VER}">
 <link rel="stylesheet" href="../assets/report/report.css?v={VER}">
-<script src="../assets/report/report.js?v={VER}" defer></script>
+<script src="../assets/report/report.js?v={VER}" defer blocking="render"></script>
 </head>
 <body>
 {hdr}
@@ -360,11 +360,12 @@ a = f"""<!doctype html>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png?v=20260428">
 <link rel="manifest" href="/assets/favicon/site.webmanifest?v=20260428">
 <meta name="theme-color" content="#8f5a39">
-<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<link rel="preload" as="image" href="../assets/images/about-me-aug31-0052.webp" fetchpriority="high">
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("portfolio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}try{{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type!=="reload"&&document.referrer&&new URL(document.referrer).origin===location.origin)document.documentElement.classList.add("hop")}}catch(e){{}}</script>
 <link rel="stylesheet" href="../assets/report/fonts.css?v={VER}">
 <link rel="stylesheet" href="../assets/report/report.css?v={VER}">
 <link rel="stylesheet" href="../assets/about/about.css?v={AVER}">
-<script src="../assets/about/about.js?v={AVER}" defer></script>
+<script src="../assets/about/about.js?v={AVER}" defer blocking="render"></script>
 </head>
 <body>
 {hdr_a}

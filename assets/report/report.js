@@ -171,6 +171,14 @@
   mb.addEventListener("click",function(){setSheet(mb.getAttribute("aria-expanded")!=="true")});
   sheet.addEventListener("click",function(e){if(e.target.closest("a")) setSheet(false)});
 
+  /* fetch the page a pointer is heading for, so the click finds it in the cache. Speculation rules are left out on purpose:
+     a page they fetch or render ahead arrives without the dissolve between pages */
+  var warmed={}, warm=function(e){
+    var a=e.target.closest&&e.target.closest("a[href]");
+    if(!a||a.target==="_blank"||a.origin!==location.origin||a.pathname===location.pathname||a.pathname.indexOf("/assets/")>-1||warmed[a.href]) return;
+    warmed[a.href]=1; try{fetch(a.href,{credentials:"same-origin"})}catch(x){}};
+  document.addEventListener("pointerover",warm,{passive:true});document.addEventListener("touchstart",warm,{passive:true});
+
   var MEGA_NAME={fin:"I.C.B.C Preliminary & Finals",er:"Equity Research",fall:"I.C.B.C Fall Cases",ac:"Academic & Case"};
   /* ---------------- smooth in-page travel ---------------- */
   var travel=0;
@@ -332,6 +340,6 @@
   }
 
   /* ---------- fade up on scroll ---------- */
-  var rio="IntersectionObserver" in window&&!RM.matches?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
-  document.querySelectorAll(".rv").forEach(function(el,k){el.style.setProperty("--rd",(el.parentElement===sgrid?(Array.prototype.indexOf.call(sgrid.children,el)%2)*130:(k%3)*110)+"ms");if(rio)rio.observe(el);else el.classList.add("in")});
+  var rio="IntersectionObserver" in window&&!RM.matches?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("rw");e.target.classList.add("in");rio.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06}):null;
+  document.querySelectorAll(".rv").forEach(function(el,k){el.style.setProperty("--rd",(el.parentElement===sgrid?(Array.prototype.indexOf.call(sgrid.children,el)%2)*130:(k%3)*110)+"ms");if(!rio||el.getBoundingClientRect().top<innerHeight*.96){el.classList.add("in");return}el.classList.add("rw");rio.observe(el)});
 })();

@@ -46,6 +46,7 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .42s var(--out),border-color .42s var(--out),background-color .42s var(--out)}
 [data-theme="dark"] .head{--hline:rgba(236,228,214,.14);--rib:#b9825c}
 .head::before{content:"";position:absolute;top:0;left:0;right:0;z-index:2;height:8px;background:var(--rib);transform-origin:left;animation:rib .62s var(--out) .08s both;pointer-events:none}
+.hop .head::before{animation:none}
 @keyframes rib{from{transform:scaleX(0)}}
 .head.scrolled{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom-color:var(--line);box-shadow:0 10px 28px rgba(32,32,32,.08);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15)}
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brown);transform-origin:left;transform:scaleX(0)}
@@ -59,6 +60,11 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 .nl[aria-current]{color:var(--brown)}
 .ink{position:absolute;left:0;bottom:20px;height:2px;width:100px;background:var(--brown);transform-origin:left;opacity:0;pointer-events:none;
   transition:transform .45s var(--out),opacity .25s}
+/* the current page's underline is plain CSS, so it is there on the first frame; the moving line takes over while the pointer is in the menu */
+.nl[aria-current]::after{content:"";position:absolute;left:14px;right:14px;bottom:20px;height:2px;background:var(--brown);view-transition-name:nav-ink;transition:opacity .2s .3s}
+.nl[aria-current]:is(button)::after{right:34px}
+.nav:hover .nl[aria-current]::after,.nav:has([aria-expanded="true"]) .nl[aria-current]::after{opacity:0;transition-delay:0s}
+.nav:not(:hover):not(:has([aria-expanded="true"])) .ink{opacity:0!important;transition:transform .45s var(--out),opacity .2s .3s}
 .tools{display:flex;align-items:center;gap:2px;margin-left:16px}
 .ib{display:grid;place-items:center;width:44px;height:44px;color:var(--ink-2);transition:color .2s,transform .2s}
 .ib:hover{color:var(--brown)}
@@ -157,10 +163,15 @@ a:hover .vlink .i,.vlink:hover .i{transform:translateX(5px)}
 /* page changes: the header holds still while the page under it crossfades and settles */
 .head{view-transition-name:site-head}
 .mega{view-transition-name:site-mega}
-::view-transition-old(root){animation:vtOut .26s cubic-bezier(.65,0,.35,1) both}
-::view-transition-new(root){animation:vtIn .62s cubic-bezier(.22,1,.36,1) .06s both}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
+/* the old page never fades out: the new one dissolves in over it, so there is no blank frame between them */
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtIn .4s cubic-bezier(.3,0,.2,1) both;mix-blend-mode:normal}
+@keyframes vtIn{from{opacity:0}}
+/* the bar does not crossfade with itself, and the current page's underline slides to its new place */
+:root:not(.vt-theme)::view-transition-old(site-head),:root:not(.vt-theme)::view-transition-old(site-mega),:root:not(.vt-theme)::view-transition-old(nav-ink){display:none}
+:root:not(.vt-theme)::view-transition-new(site-head),:root:not(.vt-theme)::view-transition-new(site-mega){animation:none}
+::view-transition-group(nav-ink){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-new(nav-ink){animation:none;width:100%;height:100%}
 .vt-theme::view-transition-old(root){animation:vtFo .5s cubic-bezier(.65,0,.35,1) both;mix-blend-mode:plus-lighter}
 .vt-theme::view-transition-new(root){animation:vtFi .5s cubic-bezier(.65,0,.35,1) both;mix-blend-mode:plus-lighter}
 @keyframes vtFo{to{opacity:0}}
@@ -175,6 +186,8 @@ html{scrollbar-gutter:stable}
   .mega-in{grid-template-columns:200px minmax(0,1fr) 380px;gap:32px}
   .mega-prev{padding-left:32px}
   .nl{padding:0 11px}
+  .nl[aria-current]::after{left:11px;right:11px}
+  .nl[aria-current]:is(button)::after{right:31px}
   .tools .lbl{display:none}
   .brand{font-size:42px}
 }
@@ -310,18 +323,9 @@ main>.block:first-child{margin-top:0}
 /* motion: the same settle and fade-up as the landing page */
 .ld{animation:settle 1.4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0)*140ms + 80ms)}
 @keyframes settle{from{opacity:0;transform:translateY(18px)}}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--io),transform 1.4s var(--out);transition-delay:var(--rd,0ms)}
-.js .rv.in{opacity:1;transform:none}
-
-/* page changes: the header holds still while the page under it crossfades and settles */
-.head{view-transition-name:site-head}
-.mega{view-transition-name:site-mega}
-::view-transition-old(root){animation:vtOut .26s cubic-bezier(.65,0,.35,1) both}
-::view-transition-new(root){animation:vtIn .62s cubic-bezier(.22,1,.36,1) .06s both}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
-.vt-theme::view-transition-old(root){animation:vtFo .5s cubic-bezier(.65,0,.35,1) both}
-.vt-theme::view-transition-new(root){animation:vtFi .5s cubic-bezier(.65,0,.35,1) both}
+.hop .ld{animation:none}
+.js .rv{transition:opacity 1.2s var(--io),transform 1.4s var(--out);transition-delay:var(--rd,0ms)}
+.js .rv.rw{opacity:0;transform:translateY(24px);transition:none}
 
 /* slide viewer */
 .lb{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto 1fr auto;background:rgba(14,13,12,.96);color:#f5efe7;opacity:0;pointer-events:none;transition:opacity .4s var(--io)}
@@ -360,7 +364,7 @@ main>.block:first-child{margin-top:0}
 @media (max-width:520px){.deck-h h2{font-size:30px}.deck-h .arrows{display:none}}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
-  .js .rv{opacity:1;transform:none}
+  .js .rv.rw{opacity:1;transform:none}
   .js .about .lead .w{color:var(--ink)}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
