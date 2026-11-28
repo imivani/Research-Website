@@ -13,7 +13,7 @@
 .ab-bio-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 88px;align-items:start}
 .ab-photo{position:sticky;top:128px;overflow:hidden;aspect-ratio:4/5;background:var(--cream)}
 .ab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
-.ab-copy p{font:400 21px/1.65 var(--serif);color:var(--ink-2);text-wrap:pretty}
+.ab-copy p{font:400 20px/1.65 var(--serif);color:var(--ink-2);text-wrap:pretty}
 .ab-copy p+p{margin-top:1.1em}
 .ab-copy .sf{font:400 clamp(30px,2.7vw,42px)/1.18 var(--serif);color:var(--ink);letter-spacing:-.018em;text-wrap:balance}
 .ab-copy .sf+p{margin-top:1.3em}
@@ -28,17 +28,17 @@
 .ab-stat+.ab-stat{border-left:1px solid var(--line-2)}
 .ab-stat:first-child{padding-left:0}
 .ab-stat b{display:block;font:300 76px/1 var(--serif);letter-spacing:-.02em;color:var(--brown)}
-.ab-stat span{display:block;margin-top:14px;max-width:22ch;font:400 19px/1.4 var(--serif);color:var(--ink-2)}
+.ab-stat span{display:block;margin-top:14px;max-width:22ch;font:400 18px/1.4 var(--serif);color:var(--ink-2)}
 
 /* 3. experience: one row per company, its roles on a rail, newest first */
 .ab-xp .pi{padding-top:88px;padding-bottom:72px}
 .ab-h{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 88px;align-items:end;padding-bottom:52px}
 .ab-h h2{font:400 clamp(36px,3.6vw,54px)/1.05 var(--serif);letter-spacing:-.02em}
-.ab-h p{max-width:46ch;font:400 21px/1.5 var(--serif);color:var(--ink-2)}
+.ab-h p{max-width:46ch;font:400 20px/1.5 var(--serif);color:var(--ink-2)}
 .xp-co{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:88px;border-top:1px solid var(--line)}
 .xp-org{position:sticky;top:104px;align-self:start;display:flex;align-items:center;gap:18px;padding:40px 0}
 .xp-org img{flex:none;width:52px;height:52px;object-fit:cover;background:#fff}
-.xp-org h3{font:400 28px/1.15 var(--serif);letter-spacing:-.012em}
+.xp-org h3{font:400 26px/1.2 var(--serif);letter-spacing:-.012em}
 .xp-roles{position:relative;padding:44px 0 44px 44px}
 .xp-roles::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--line)}
 .xp-co:first-of-type .xp-roles::before{top:56px}
@@ -49,15 +49,15 @@
 /* a role that has not started yet is an open ring */
 .xp-role.next::before{background:var(--char);box-shadow:inset 0 0 0 1.5px var(--brown),0 0 0 6px var(--char)}
 .xp-when{font:400 18px/1.4 var(--serif);color:var(--muted)}
-.xp-role h4{margin-top:6px;font:400 30px/1.15 var(--serif);letter-spacing:-.014em;text-wrap:balance}
-.xp-role h4+p{margin-top:12px;max-width:64ch;font:400 19px/1.6 var(--serif);color:var(--ink-2);text-wrap:pretty}
+.xp-role h4{margin-top:6px;font:400 32px/1.15 var(--serif);letter-spacing:-.014em;text-wrap:balance}
+.xp-role h4+p{margin-top:12px;max-width:64ch;font:400 18px/1.6 var(--serif);color:var(--ink-2);text-wrap:pretty}
 
 /* 4. the ledger: group and count on the left; each entry is a logo disc, its name and note, a result tag and the year */
 .ab-cv .pi{padding-top:72px;padding-bottom:80px}
 .cv-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:88px;border-top:1px solid var(--line)}
 .cv-g:first-child{border-top:0}
 .cv-h{position:sticky;top:104px;align-self:start;display:flex;align-items:baseline;gap:14px;padding:38px 0}
-.cv-h h2{font:400 34px/1.1 var(--serif);letter-spacing:-.018em}
+.cv-h h2{font:400 32px/1.15 var(--serif);letter-spacing:-.018em}
 .cv-h span{font:400 20px/1 var(--serif);color:var(--muted)}
 .cv-rows{padding:16px 0}
 .cv-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;column-gap:22px;align-items:center;padding:20px 0}
@@ -70,7 +70,7 @@
 .cv-m{min-width:0}
 .cv-t{font:400 24px/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
 .cv-d{margin-top:4px;max-width:58ch;font:400 18px/1.45 var(--serif);color:var(--ink-2);text-wrap:pretty}
-.cv-tag{grid-column:3;padding:9px 16px 10px;border:1px solid var(--line);border-radius:999px;font:400 17px/1 var(--serif);color:var(--brown);white-space:nowrap}
+.cv-tag{grid-column:3;padding:9px 16px 10px;border:1px solid var(--line);border-radius:999px;font:400 16px/1 var(--serif);color:var(--brown);white-space:nowrap}
 .cv-tag.top{background:var(--brown);border-color:var(--brown);color:var(--cream)}
 .cv-y{grid-column:4;min-width:76px;font:400 18px/1.45 var(--serif);color:var(--muted);text-align:right;white-space:nowrap}
 /* short entries with no dates sit two to a line */
@@ -82,17 +82,17 @@
   .ab-bio .pi{padding-top:52px;padding-bottom:60px}
   .ab-bio-g{grid-template-columns:1fr;gap:36px}
   .ab-photo{position:static;max-width:440px}
-  .ab-copy p{font-size:19px}
+  .ab-copy p{font-size:18px}
   .ab-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:52px}
   .ab-stat:nth-child(n){padding:24px 20px 26px}
   .ab-stat:nth-child(odd){padding-left:0;border-left:0}
   .ab-stat:nth-child(even){padding-right:0}
   .ab-stat:nth-child(n+3){border-top:1px solid var(--line-2)}
   .ab-stat b{font-size:56px}
-  .ab-stat span{font-size:17px}
+  .ab-stat span{font-size:16px}
   .ab-xp .pi{padding-top:56px;padding-bottom:40px}
   .ab-h{grid-template-columns:1fr;padding-bottom:36px}
-  .ab-h p{font-size:19px}
+  .ab-h p{font-size:18px}
   .xp-co{grid-template-columns:1fr}
   .xp-org{position:static;padding:32px 0 0}
   .xp-org img{width:44px;height:44px}
@@ -101,19 +101,19 @@
   .xp-co:first-of-type .xp-roles::before{top:40px}
   .xp-co:last-of-type .xp-roles::before{height:40px}
   .xp-role::before{left:-32px}
-  .xp-role h4{font-size:25px}
+  .xp-role h4{font-size:26px}
   .xp-role h4+p{font-size:18px}
   .ab-cv .pi{padding-top:36px;padding-bottom:44px}
   .cv-g{grid-template-columns:1fr}
   .cv-h{position:static;padding:30px 0 0}
-  .cv-h h2{font-size:28px}
+  .cv-h h2{font-size:26px}
   .cv-rows{padding:10px 0 14px}
   .cv-rows.two{grid-template-columns:1fr}
   .cv-rows.two .cv-row:nth-child(2){border-top:1px solid var(--line-2)}
   .cv-row{grid-template-columns:44px minmax(0,1fr) auto;column-gap:16px;row-gap:10px;align-items:start;padding:18px 0}
   .cv-lg{width:44px;height:44px}
-  .cv-t{font-size:21px}
-  .cv-d,.cv-y{font-size:17px}
+  .cv-t{font-size:20px}
+  .cv-d,.cv-y{font-size:16px}
   .cv-y{grid-column:3;grid-row:1;min-width:0;padding-top:2px}
   .cv-tag{grid-column:2/-1;grid-row:2;justify-self:start;font-size:16px;padding:7px 13px 8px}
 }

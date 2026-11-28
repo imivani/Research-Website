@@ -41,7 +41,7 @@ css_parts = [
     between(style, "/* footer */", "/* motion */"),
 ]
 # from the responsive blocks keep only rules for shared parts
-KEEP = re.compile(r"^\s*(body|\.hbar|\.sheet|\.brand|\.nav|\.nl|\.tools|\.menu-btn|\.mega|\.block|\.foot|\.gf)")
+KEEP = re.compile(r"^\s*(:root|body|\.hbar|\.sheet|\.brand|\.nav|\.nl|\.tools|\.menu-btn|\.mega|\.block|\.foot|\.gf)")
 resp = []
 for m in re.finditer(r"@media ([^{]+)\{\n(.*?)\n\}", between(style, "/* responsive */", "@media (prefers-reduced-motion:reduce){\n  ::view"), re.S):
     rules = [ln for ln in m.group(2).split("\n") if KEEP.match(ln)]
