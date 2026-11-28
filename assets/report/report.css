@@ -388,13 +388,14 @@ main.has-acc .about .body .em{--hl:color-mix(in srgb,var(--a) 26%,transparent)}
 .next-in:hover .next-im img{transform:scale(1.03)}
 
 /* 4. every slide, two to a row (Büro work grid, Pentagram captions) */
-.allslides .pi{padding-top:104px;padding-bottom:112px}
+/* every slide, in a charcoal block of its own like the gallery */
+.allslides .pi{padding-top:72px;padding-bottom:88px}
 .all-h{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
 .all-h h2{font:var(--f-head);letter-spacing:-.012em}
 .all-h span{font:400 20px/1 var(--serif);color:var(--muted)}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;align-items:start;margin-top:48px}
 .sgrid figure{cursor:zoom-in}
-.sgrid .fr{overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line-2)}
+.sgrid .fr{overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 18px 36px -24px rgba(0,0,0,.7)}
 .sgrid img{width:100%;height:auto;transition:transform 1.1s var(--out)}
 .sgrid figure:hover img{transform:scale(1.025)}
 .sgrid figcaption{display:flex;justify-content:space-between;margin-top:14px;font:400 18px/1.3 var(--serif);color:var(--muted);transition:color .3s}
@@ -443,7 +444,7 @@ main.has-acc .about .body .em{--hl:color-mix(in srgb,var(--a) 26%,transparent)}
   .next-in{grid-template-columns:1fr;gap:36px;padding-top:56px;padding-bottom:60px}
   .next-go{margin-top:32px}
 }
-@media (max-width:900px){.allslides .pi{padding-top:64px;padding-bottom:72px}.sgrid{gap:40px 20px;margin-top:32px}.sgrid figcaption{font-size:16px}}
+@media (max-width:900px){.allslides .pi{padding-top:48px;padding-bottom:56px}.sgrid{gap:40px 20px;margin-top:32px}.sgrid figcaption{font-size:16px}}
 @media (max-width:640px){.block .pi{--inset:24px}.sgrid{grid-template-columns:1fr}}
 @media (max-width:520px){.deck-h h2{font-size:30px}.deck-h .arrows{display:none}}
 @media (prefers-reduced-motion:reduce){

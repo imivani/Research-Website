@@ -250,7 +250,7 @@ def page(r, d):
   </section>''' if n else ""
     # every slide, two to a row (Büro work grid, Pentagram captions). short decks already show whole in the reel
     grid = f'''
-  <section class="block allslides" aria-label="All Slides">
+  <section class="block dark allslides" aria-label="All Slides">
     <div class="pi">
       <div class="all-h rv"><h2>All Slides</h2><span class="tnum">{n} Slides</span></div>
       <div class="sgrid" id="sgrid"></div>
