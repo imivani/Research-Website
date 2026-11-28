@@ -61,6 +61,9 @@ RAW = [dict(zip("g t p img d f x".split(), [html.unescape(v) for v in r]))
 assert len(RAW) >= 30, len(RAW)
 MEGA_KEY = {"fin": "icbc", "fall": "icbc", "er": "er", "ac": "ac"}
 EMPH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "emphasis.json"), encoding="utf-8"))
+# one accent colour per report, picked from its cover by tools/accent-colors.py: {slug: [light, dark]}
+_acc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "accents.json")
+ACC = json.load(open(_acc, encoding="utf-8")) if os.path.exists(_acc) else {}
 MEGA_NAME = dict(re.findall(r'(\w+):"([^"]+)"', re.search(r"var MEGA_NAME=\{(.*?)\}", script).group(1)))
 
 # ---------------------------------------------------------------- shared files
@@ -172,10 +175,27 @@ def parse(slug):
 def page(r, d):
     n = len(d["slides"])
     ratio = statistics.median([x["w"] / x["h"] for x in d["slides"]]) if n else 16 / 9
-    long_t = len(d["title"]) > 24
-    by = [f'<span class="tnum">{E(d["date"])}</span>'] if d["date"] else []
-    by += [E(x.replace("Team Members - ", "")) for x in d["extra"]]
-    by_html = '&ensp;/&ensp;'.join(by)
+    # the title steps down in size as it gets longer
+    tsize = "" if len(d["title"]) <= 24 else " long" if len(d["title"]) <= 45 else " xl"
+    # what the report was for, when, who with and how long, as labelled facts under the title
+    facts = []
+    if d["ctx"]:
+        facts.append(("Context", E(d["ctx"]), ' class="a"'))
+    # some pages carry their constraints or team on the date line, so every line is read the same way
+    for k, x in enumerate(([d["date"]] if d["date"] else []) + d["extra"]):
+        m = re.match(r"(Team Members|Constraints)\s*[-:]\s*(.*)", x)
+        if m:
+            facts.append(("Team" if m.group(1) == "Team Members" else "Constraints", E(m.group(2)), ""))
+        elif k == 0 and d["date"]:
+            facts.append(("Date", f'<span class="tnum">{E(x)}</span>', ""))
+        else:
+            facts.append(("Team" if x.count(",") >= 2 else "Details", E(x), ""))
+    if n:
+        unit = "page" if d["slides"][0]["h"] > d["slides"][0]["w"] else "slide"
+        facts.append(("Length", f'<span class="tnum">{n}</span> {unit}{"" if n == 1 else "s"}', ""))
+    facts_html = "".join(f'<div style="--n:{i}"><dt>{k}</dt><dd{c}>{v}</dd></div>' for i, (k, v, c) in enumerate(facts))
+    acc = ACC.get(r["p"])
+    acc_attr = f' class="has-acc" style="--acc:{acc[0]};--acc-d:{acc[1]}"' if acc else ""
     btn = f'<a class="btn" href="{E(d["pdf"])}">Download PDF{DOWN}</a>' if d["pdf"] else ""
     ps = list(d["paras"])
     sf = standfirst(ps[0]) if ps else None
@@ -262,17 +282,18 @@ def page(r, d):
 <body>
 {hdr}
 
-<main id="top">
-  <section class="block cream hero" aria-label="{E(d["title"])}">
-    <div class="pi">
-      <a class="back ld" style="--d:0" href="../index.html#g-{r["g"]}">{ARROW_L}All Reports</a>
-      <h1 class="ld{' long' if long_t else ''}" style="--d:1">{E(d["title"])}</h1>
-      <div class="row ld" style="--d:2">
-        <div>
-          <p class="ctx">{E(d["ctx"])}</p>
-          {f'<p class="by">{by_html}</p>' if by else ''}
+<main id="top"{acc_attr}>
+  <section class="block cream hero rh" aria-label="{E(d["title"])}">
+    <div class="pi rh-in">
+      <div class="rh-main">
+        <a class="back ld" style="--d:0" href="../index.html#g-{r["g"]}">{ARROW_L}All Reports</a>
+        <span class="rule ld" style="--d:1" aria-hidden="true"></span>
+        <h1 class="ld{tsize}" style="--d:1">{E(d["title"])}</h1>
+        <div class="row ld" style="--d:2">
+          <p class="sum">{E(r["x"])}</p>
+          {btn}
         </div>
-        {btn}
+        <dl class="facts ld" style="--d:3">{facts_html}</dl>
       </div>
     </div>
   </section>

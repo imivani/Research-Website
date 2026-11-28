@@ -260,7 +260,7 @@ html{scrollbar-gutter:stable}
 }
 
 /* ================= report page =================
-   Each part follows a Mobbin reference: the title in a beige panel (Mural case study, Collins),
+   Each part follows a Mobbin reference: the title in a beige panel with its facts under it (Collins, Tailscale, AngelList),
    the slides in a charcoal reel with a counter and arrows (Dropbox Spotlights, Mistral),
    the write-up as a split panel (Linear, Retool), the footer shared with the landing page. */
 :root{--inset:clamp(24px,4.6vw,72px)}
@@ -287,13 +287,48 @@ main>.block:first-child{margin-top:0}
 .hero .ctx{font:400 clamp(26px,2.5vw,36px)/1.2 var(--serif);color:var(--brown);letter-spacing:-.01em}
 .hero .by{margin-top:12px;font:400 20px/1.5 var(--serif);color:var(--ink-2)}
 .hero .by .tnum{color:var(--muted)}
+/* a report's title panel: the title set like the landing page's section headings, one sentence,
+   then its facts in a row; a band in the report's own colour runs down the right edge */
+main{--a:var(--acc,var(--brown));--band:var(--acc,#8f5a39)}
+[data-theme="dark"] main.has-acc{--a:var(--acc-d)}
+.rh{position:relative;overflow:hidden;--bw:clamp(120px,15vw,250px)}
+.rh::after{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--bw);background:var(--band);transform-origin:right;animation:band 1.3s cubic-bezier(.22,1,.36,1) both}
+@keyframes band{from{transform:scaleX(0)}}
+.hop .rh::after{animation:none}
+.hero.rh .rh-in{position:relative;z-index:1;padding-top:52px;padding-bottom:60px;padding-right:calc(var(--bw) + var(--inset))}
+.rh-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hero.rh .rule{margin:52px 0 26px;background:var(--a)}
+.hero.rh h1{margin-top:0;max-width:18ch;font:var(--f-display);letter-spacing:-.018em;text-wrap:balance}
+.hero.rh h1.long{max-width:22ch;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.016em}
+.hero.rh h1.xl{max-width:28ch;font:var(--f-head);letter-spacing:-.012em}
+.hero.rh .row{width:100%;margin-top:22px;padding-top:0;border-top:0}
+.hero.rh .sum{max-width:46ch;font:var(--f-lede);color:var(--ink-2);text-wrap:pretty}
+/* the facts keep to shared columns, so a fifth one starts a second row under the first */
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px 40px;width:100%;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.facts div{min-width:0;animation:settle 1.2s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--n,0)*90ms + 420ms)}
+.hop .facts div{animation:none}
+.facts dt{font:var(--f-meta);color:var(--muted)}
+.facts dd{margin-top:6px;font:400 20px/1.4 var(--serif);color:var(--ink)}
+.facts dd.a{color:var(--a)}
+@media (max-width:1023px){
+  .rh{--bw:10px}
+  .rh::after{top:auto;left:0;width:auto;height:var(--bw);transform-origin:left}
+  .hero.rh .rh-in{padding-top:36px;padding-bottom:46px;padding-right:var(--inset)}
+  .hero.rh .rule{margin:36px 0 20px}
+  .hero.rh .row{margin-top:18px}
+  .facts{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 24px;margin-top:30px;padding-top:22px}
+  .facts dd{font-size:18px}
+}
+/* the highlighter in the write-up takes the same colour */
+main.has-acc .about .body .em{--hl:color-mix(in srgb,var(--a) 26%,transparent)}
+[data-theme="dark"] main.has-acc .about .body .em{--hl:color-mix(in srgb,var(--a) 30%,transparent)}
 
 .dark .btn:hover{color:#141210}
 
 /* 2. slide reel. slides keep their own shape, so one-pagers stand tall */
 .deck{container-type:inline-size;padding-top:64px;padding-bottom:56px}
 .deck-h{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:36px}
-.deck-h h2{font:400 clamp(36px,3.6vw,54px)/1.05 var(--serif);letter-spacing:-.02em}
+.deck-h h2{font:var(--f-head);letter-spacing:-.012em}
 .deck-h .ctl{display:flex;align-items:center;gap:24px}
 .deck-h .n{font:400 26px/1 var(--serif);color:var(--on-char-2);white-space:nowrap}
 .deck-h .n b{font-weight:400;color:var(--on-char)}
@@ -341,7 +376,7 @@ main>.block:first-child{margin-top:0}
 /* 5. next report: one more case to read before the footer */
 .next-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px 80px;align-items:center;padding-top:88px;padding-bottom:88px}
 .next-k{font:400 20px/1 var(--serif);color:var(--muted)}
-.next-h{margin-top:24px;font:400 clamp(40px,4.4vw,72px)/1.02 var(--serif);letter-spacing:-.028em;text-wrap:balance;transition:color .35s}
+.next-h{margin-top:24px;font:300 clamp(40px,5vw,72px)/1.02 var(--serif);letter-spacing:-.016em;text-wrap:balance;transition:color .35s}
 .next-x{margin-top:20px;font:400 20px/1.4 var(--serif);color:var(--ink-2)}
 .next-go{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding-bottom:10px;border-bottom:1px solid var(--line);font:400 20px/1 var(--serif);transition:border-color .3s}
 .next-go .i{transition:transform .45s var(--out)}
@@ -355,7 +390,7 @@ main>.block:first-child{margin-top:0}
 /* 4. every slide, two to a row (Büro work grid, Pentagram captions) */
 .allslides .pi{padding-top:104px;padding-bottom:112px}
 .all-h{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-.all-h h2{font:400 clamp(36px,3.6vw,54px)/1.05 var(--serif);letter-spacing:-.02em}
+.all-h h2{font:var(--f-head);letter-spacing:-.012em}
 .all-h span{font:400 20px/1 var(--serif);color:var(--muted)}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;align-items:start;margin-top:48px}
 .sgrid figure{cursor:zoom-in}
