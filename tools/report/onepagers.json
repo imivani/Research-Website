@@ -5,6 +5,56 @@
   "alt": "IJS Capital Advisory one pager: Buy CMG While the Market Prices It for a Crash",
   "title": "Buy CMG While the Market Prices It for a Crash",
   "x": "The case for Pason’s board on a single page: why CMG, why now, the price range, how to pay for it and what could stop the deal.",
-  "facts": [["Recommendation", "Buy", 1], ["Opening Bid", "C$4.84", 0], ["Walk-Away", "C$5.33", 0], ["Acquisition NPV", "C$38.2M", 0]]
+  "facts": [
+   [
+    "Recommendation",
+    "Buy",
+    1
+   ],
+   [
+    "Opening Bid",
+    "C$4.84",
+    0
+   ],
+   [
+    "Walk-Away",
+    "C$5.33",
+    0
+   ],
+   [
+    "Acquisition NPV",
+    "C$38.2M",
+    0
+   ]
+  ]
+ },
+ "novo-nordisk": {
+  "pdf": "../assets/docs/novo-nordisk-one-pager.pdf",
+  "img": "../assets/slides/novo-nordisk/one-pager.webp",
+  "alt": "Second Wind Strategy one pager: Novo Should Win on Access With Three Price Tiers",
+  "title": "Novo Should Win on Access With Three Price Tiers",
+  "x": "The case for Novo’s board on a single page: how Novo lost the lead, where growth now comes from, the three price tiers and the Ontario test.",
+  "facts": [
+   [
+    "Recommendation",
+    "Three Price Tiers",
+    1
+   ],
+   [
+    "Ontario Pilot Cap",
+    "C$5M",
+    0
+   ],
+   [
+    "Novo US Rx Share",
+    "36.6%",
+    0
+   ],
+   [
+    "Cost per Trade-Down",
+    "C$150 a pen",
+    0
+   ]
+  ]
  }
 }
