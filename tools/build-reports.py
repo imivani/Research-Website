@@ -64,6 +64,8 @@ EMPH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 # one accent colour per report, picked from its cover by tools/accent-colors.py: {slug: [light, dark]}
 _acc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "accents.json")
 ACC = json.load(open(_acc, encoding="utf-8")) if os.path.exists(_acc) else {}
+# a one page summary shown in its own section, for reports that have one (tools/report/onepagers.json)
+ONEP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "onepagers.json"), encoding="utf-8"))
 MEGA_NAME = dict(re.findall(r'(\w+):"([^"]+)"', re.search(r"var MEGA_NAME=\{(.*?)\}", script).group(1)))
 
 # ---------------------------------------------------------------- shared files
@@ -95,6 +97,8 @@ footer_r = footer.replace('href="about/index.html"', 'href="../about/index.html"
 E = html.escape
 ARROW_L = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
 ARROW_R = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+ARROW_DOWN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>'
+ACLS = ' class="a"'
 DOWN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13m-6-6 6 6 6-6M4 21h16"/></svg>'
 
 
@@ -197,6 +201,26 @@ def page(r, d):
     acc = ACC.get(r["p"])
     acc_attr = f' class="has-acc" style="--acc:{acc[0]};--acc-d:{acc[1]}"' if acc else ""
     btn = f'<a class="btn" href="{E(d["pdf"])}">Download PDF{DOWN}</a>' if d["pdf"] else ""
+    op = ONEP.get(r["p"])
+    onep = ""
+    if op:
+        btn = f'<div class="btns">{btn}<a class="btn ghost" href="#one-pager">One Pager{ARROW_DOWN}</a></div>'
+        w, h = Image.open(os.path.normpath(os.path.join(SITE, r["p"], op["img"]))).size
+        of = "".join(f'<div><dt>{E(k)}</dt><dd{ACLS if a else ""}>{E(v)}</dd></div>' for k, v, a in op["facts"])
+        onep = f'''
+  <section class="block cream onep" id="one-pager" aria-label="One Pager">
+    <div class="pi onep-in">
+      <div class="onep-t rv">
+        <p class="onep-k">One Pager</p>
+        <h2>{E(op["title"])}</h2>
+        <p class="onep-x">{E(op["x"])}</p>
+        <dl class="onep-f tnum">{of}</dl>
+        <a class="btn" href="{E(op["pdf"])}">Download One Pager{DOWN}</a>
+      </div>
+      <a class="onep-im rv" href="{E(op["pdf"])}" target="_blank" rel="noopener" aria-label="Open the One Pager as a PDF"><img src="{E(op["img"])}" alt="{E(op["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"></a>
+    </div>
+  </section>
+'''
     ps = list(d["paras"])
     sf = standfirst(ps[0]) if ps else None
     if sf:
@@ -308,7 +332,7 @@ def page(r, d):
     </div>
   </section>
 
-{grid}{nxt}
+{onep}{grid}{nxt}
   {footer_r}
 </main>
 

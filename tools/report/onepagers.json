@@ -1,0 +1,10 @@
+{
+ "pason-cmg": {
+  "pdf": "../assets/docs/pason-cmg-one-pager.pdf",
+  "img": "../assets/slides/pason-cmg/one-pager.webp",
+  "alt": "IJS Capital Advisory one pager: Buy CMG While the Market Prices It for a Crash",
+  "title": "Buy CMG While the Market Prices It for a Crash",
+  "x": "The case for Pason’s board on a single page: why CMG, why now, the price range, how to pay for it and what could stop the deal.",
+  "facts": [["Recommendation", "Buy", 1], ["Opening Bid", "C$4.84", 0], ["Walk-Away", "C$5.33", 0], ["Acquisition NPV", "C$38.2M", 0]]
+ }
+}
