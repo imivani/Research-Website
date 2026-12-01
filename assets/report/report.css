@@ -343,12 +343,13 @@ main.has-acc .about .body .em{--hl:color-mix(in srgb,var(--a) 26%,transparent)}
 .deck-h .n{font:400 26px/1 var(--serif);color:var(--on-char-2);white-space:nowrap}
 .deck-h .n b{font-weight:400;color:var(--on-char)}
 .arrows{display:flex;gap:8px}
-.reel{position:relative;display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;padding-left:var(--inset);padding-right:20cqw;scroll-padding-left:var(--inset);overscroll-behavior-x:contain}
+.reel{position:relative;display:flex;align-items:center;gap:24px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;padding-left:var(--inset);padding-right:20cqw;scroll-padding-left:var(--inset);overscroll-behavior-x:contain}
 .reel::-webkit-scrollbar{display:none}
 .reel.drag{scroll-snap-type:none;cursor:grabbing}
 .reel.drag *{pointer-events:none}
 .reel .slide{flex:0 0 auto;scroll-snap-align:start;cursor:pointer;transition:opacity .7s var(--out)}
-.reel .slide img{height:min(calc(80cqw / var(--r)),640px);width:auto;max-width:none;background:#fff;-webkit-user-drag:none;user-select:none}
+/* every slide shares the deck's height, but a slide wider than the deck's usual shape is held to the gallery's width */
+.reel .slide img{height:min(calc(80cqw / var(--r)),640px,calc(80cqw / var(--sr,var(--r))));width:auto;max-width:none;background:#fff;-webkit-user-drag:none;user-select:none}
 .reel .slide:not(.cur){opacity:.34}
 .reel .slide:not(.cur):hover{opacity:.6}
 .reel .slide.cur{cursor:zoom-in}
@@ -446,7 +447,7 @@ main.has-acc .about .body .em{--hl:color-mix(in srgb,var(--a) 26%,transparent)}
   .deck-h .n{font-size:20px}
   .sq{width:48px;height:48px}
   .reel{gap:12px}
-  .reel .slide img{height:min(calc(86cqw / var(--r)),560px)}
+  .reel .slide img{height:min(calc(86cqw / var(--r)),560px,calc(86cqw / var(--sr,var(--r))))}
   .about .pi{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px}
   .about .lead{position:static}
   .about .body p{font-size:18px}

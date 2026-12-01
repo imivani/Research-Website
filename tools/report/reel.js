@@ -7,7 +7,7 @@
   /* ---------- reel ---------- */
   var reel=document.getElementById("reel"), cur=0, dragging=false, moved=false;
   if(reel&&N){
-    reel.innerHTML=S.map(function(s,i){return '<div class="slide" data-i="'+i+'"><img src="'+s[0]+'" alt="'+esc(s[1])+'" width="'+s[2]+'" height="'+s[3]+'" draggable="false" decoding="async"'+(i>2?' loading="lazy"':'')+'></div>'}).join("");
+    reel.innerHTML=S.map(function(s,i){return '<div class="slide" data-i="'+i+'" style="--sr:'+(s[2]/s[3]).toFixed(4)+'"><img src="'+s[0]+'" alt="'+esc(s[1])+'" width="'+s[2]+'" height="'+s[3]+'" draggable="false" decoding="async"'+(i>2?' loading="lazy"':'')+'></div>'}).join("");
     var slides=[].slice.call(reel.children);
     var segs=document.getElementById("rsegs"), peek=document.getElementById("peek");
     segs.insertAdjacentHTML("afterbegin",S.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-label="Slide '+(i+1)+' of '+N+'"></button>'}).join(""));
