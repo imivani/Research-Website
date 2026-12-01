@@ -192,16 +192,17 @@
   /* a link that carries a cover (a card, the hero, the menu preview, the next report) lends that cover to the page change:
      it gets the same view-transition-name as the first slide of the report it opens, so the picture travels between the pages */
   var named=null;
-  function nameCover(el){if(named) named.style.viewTransitionName="";named=el||null;if(el) el.style.viewTransitionName="cover"}
+  function nameCover(el,nm){if(named) named.style.viewTransitionName="";named=el||null;if(el) el.style.viewTransitionName=nm||"cover"}
   document.addEventListener("click",function(e){
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     var a=e.target.closest("a[href]"); if(!a||a.target==="_blank"||a.origin!==location.origin||a.pathname===location.pathname) return;
     var el=a.querySelector(".th,.next-im,.pf");
     if(!el&&a.closest(".mega-list")) el=document.querySelector(".mega.open .pf");
-    if(!el&&a.closest(".stage")) el=document.querySelector(".media img.on");
+    var k="cover";
+    if(!el&&a.closest(".stage")){el=document.getElementById("media");k="panel"}
     if(!el){var sl=document.querySelector(".reel .slide img");if(sl){var r=sl.getBoundingClientRect();if(r.bottom>90&&r.top<innerHeight) el=sl}}
-    nameCover(el);
-    try{sessionStorage.setItem("vt",JSON.stringify({to:a.pathname,from:location.pathname,t:Date.now()}))}catch(x){}
+    nameCover(el,k);
+    try{sessionStorage.setItem("vt",JSON.stringify({to:a.pathname,from:location.pathname,t:Date.now(),k:k}))}catch(x){}
   },true);
   addEventListener("pageshow",function(e){if(e.persisted) nameCover(null)});
   // a page restored by the back button plays the going-back motion
