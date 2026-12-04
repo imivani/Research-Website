@@ -23,7 +23,7 @@
     ac:{n:"Academic & Case Reports",s:"Selected academic projects, case work, and applied finance analysis from Haskayne.",tone:"dark"}
   };
   var LABEL={fin:"I.C.B.C",er:"Equity Research",fall:"I.C.B.C Fall Case",ac:"Academic & Case"};
-  var KIND={hydroone:"I.C.B.C Preliminary",rogers:"I.C.B.C Finals",altagas:"CFA Research Challenge"};
+  var KIND={hydroone:"I.C.B.C Preliminary",rogers:"I.C.B.C Finals",altagas:"CFA Research Challenge","capital-power":"Investor Relations Case"};
   function kind(r){return KIND[r.img]||LABEL[r.g]}
   var PORT={megawatts:1,"hydro-cf":1,sanctions:1,sdeonepager:1,xeqt:1,walmart:1};
   // group, title, path, image, date, format, description. Order is the editorial order.
@@ -37,6 +37,7 @@
     ["er","Sanctions, Friction & Wedges in Russian Crude Markets","sanctions","sanctions","Dec 2025","23 visuals","After Russia’s invasion of Ukraine, oil sanctions were designed to crush revenues without collapsing global supply."],
     ["er","Spartan Delta One-Pager","sdeonepager","sdeonepager","Sep 2025","1 visual","This one pager was written as Spartan Delta’s Duvernay wells started coming in stronger than expected."],
     ["er","ETF Selection for Anna","xeqt","xeqt","Sep 2025","3 visuals","This report was prepared in September 2025 as a client-facing investment recommendation focused on long-term retirement planning."],
+    ["er","Capital Power: Investor Relations Pitch","capital-power","capital-power","Feb 2025","PDF deck","An investor relations pitch for Capital Power that names the Franklin ClearBridge Canadian Equity Fund as its best buy-side partner and sets out three pillars for winning over institutional investors."],
     ["er","AltaGas Research Report","altagas","altagas","Dec 2024","53 visuals","Institutional-quality fundamental research supported by detailed financial modeling, peer valuation, and strategic analysis."],
     ["er","Spartan Delta Research Report (HFC)","sde","sde","Nov 2024","PDF available","Energy-focused public equity research combining asset-level valuation, peer benchmarking, and investment thesis development."],
     ["fall","Markle Waste Systems","markle","markle","Jan 2026","19 visuals","Markle Waste had outgrown the systems that built it."],
